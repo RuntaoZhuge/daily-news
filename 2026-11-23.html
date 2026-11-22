@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日简报 · 2026年11月23日</title>
+<meta name="dn:date" content="2026-11-23">
+<meta name="dn:issue" content="13">
+<meta name="dn:summary" content="COP31 加时后谈判破裂、未达成协议；伊朗称打击巴林两处美军基地的爱国者雷达；英伟达 SEC 会计调查仍处早期，纳指上周五跌 5.28%。">
+<style>
+  :root{
+    --ink:#1b1f24; --muted:#5d6773; --faint:#8a939e;
+    --line:#e4e7eb; --bg:#f7f8fa; --card:#ffffff;
+    --blue:#1f4e79; --brick:#9c3b2e; --green:#2f5d50; --gold:#8a6a2f; --violet:#5b4a7a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; padding:32px 18px 56px; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+    font-size:16px; line-height:1.78; letter-spacing:.01em;
+  }
+  .wrap{max-width:820px;margin:0 auto}
+  a{color:var(--blue);text-decoration:none;border-bottom:1px solid rgba(31,78,121,.28)}
+  a:hover{border-bottom-color:var(--blue)}
+
+  /* ---------- 顶部导航 ---------- */
+  .topnav{font-size:13px;color:var(--faint);margin:0 0 18px;display:flex;gap:8px;align-items:center}
+  .topnav a{color:var(--muted);border-bottom:1px dotted #c2c8d0}
+  .topnav .sep{color:#c9ced5}
+
+  /* ---------- 页头 ---------- */
+  header.top{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+  .kicker{font-size:12.5px;letter-spacing:.22em;color:var(--faint);text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:29px;line-height:1.3;margin:0 0 10px;letter-spacing:-.01em}
+  .meta{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+  .meta span{white-space:nowrap}
+
+  /* ---------- 今日焦点 ---------- */
+  .focus{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--brick);
+    border-radius:3px;padding:16px 20px 10px;margin:0 0 30px;
+    box-shadow:0 1px 2px rgba(20,30,45,.04);
+  }
+  .focus h2{font-size:14px;margin:0 0 10px;color:var(--brick);letter-spacing:.08em}
+  .focus ol{margin:0;padding-left:20px}
+  .focus li{margin:0 0 8px;font-size:15px}
+  .focus li b{font-weight:650}
+
+  /* ---------- 区块卡片 ---------- */
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:18px 22px 14px;margin:0 0 20px;box-shadow:0 1px 2px rgba(20,30,45,.04);
+    border-left:4px solid var(--line);
+  }
+  section.card.s1{border-left-color:var(--blue)}
+  section.card.s2{border-left-color:var(--brick)}
+  section.card.s3{border-left-color:var(--green)}
+  section.card.s4{border-left-color:var(--gold)}
+  section.card.s5{border-left-color:var(--violet)}
+  section.card.s6{border-left-color:var(--ink)}
+  h2.sec{
+    font-size:18px;margin:0 0 12px;display:flex;align-items:baseline;gap:10px;
+    letter-spacing:.01em;
+  }
+  h2.sec .num{
+    font-size:11.5px;font-weight:600;letter-spacing:.1em;color:#fff;
+    background:var(--ink);border-radius:2px;padding:2px 7px;position:relative;top:-2px;
+  }
+  h2.sec .en{font-size:11.5px;color:var(--faint);letter-spacing:.08em;font-weight:500}
+
+  ul.news{list-style:none;margin:0;padding:0}
+  ul.news>li{padding:0 0 13px;margin:0 0 13px;border-bottom:1px dashed var(--line)}
+  ul.news>li:last-child{border-bottom:0;margin-bottom:0;padding-bottom:2px}
+  ul.news .lead{font-weight:650;color:var(--ink)}
+  .src{display:block;margin-top:5px;font-size:12.5px;color:var(--faint);line-height:1.6}
+  .src a{color:var(--muted);border-bottom:1px dotted #c2c8d0}
+
+  .tag{
+    display:inline-block;font-size:11px;letter-spacing:.04em;padding:1px 6px;border-radius:2px;
+    vertical-align:1px;margin-left:4px;font-weight:600;border:1px solid;
+  }
+  .tag.ok{color:var(--green);border-color:rgba(47,93,80,.35);background:rgba(47,93,80,.06)}
+  .tag.rumor{color:var(--gold);border-color:rgba(138,106,47,.35);background:rgba(138,106,47,.07)}
+  .tag.tbd{color:var(--faint);border-color:#d5dae1;background:#f4f6f8}
+
+  /* ---------- 政策信号解读 ---------- */
+  .signal{
+    margin:16px 0 4px;padding:14px 18px;background:#faf7f4;
+    border:1px solid #eadfd6;border-left:3px solid var(--brick);border-radius:2px;
+  }
+  .signal h3{font-size:14px;margin:0 0 8px;color:var(--brick);letter-spacing:.05em}
+  .signal p{margin:0 0 9px;font-size:14.5px;color:#33383e}
+  .signal p:last-of-type{margin-bottom:10px}
+  .signal .note{font-size:12px;color:var(--faint);border-top:1px dashed #e0d3c8;padding-top:8px;margin:0}
+  .sig-item{margin:0 0 10px}
+  .sig-item .k{font-weight:650}
+
+  /* ---------- 表格 ---------- */
+  .tbl-wrap{overflow-x:auto;margin:6px 0 4px;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+  thead th{
+    text-align:left;font-size:12px;letter-spacing:.06em;color:var(--muted);font-weight:600;
+    border-bottom:1.5px solid var(--ink);padding:7px 10px 7px 0;white-space:nowrap;
+  }
+  tbody td{border-bottom:1px solid var(--line);padding:9px 10px 9px 0;vertical-align:top}
+  tbody tr:last-child td{border-bottom:0}
+  td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+  td .sub{display:block;font-weight:400;font-size:12.5px;color:var(--faint)}
+
+  /* ---------- 今日关注 ---------- */
+  .watch{background:#fff;border:1px solid var(--line);border-radius:3px;padding:16px 22px 8px;margin:0 0 26px}
+  .watch h2{font-size:15px;margin:0 0 10px;letter-spacing:.06em;color:var(--ink)}
+  .watch ul{margin:0;padding-left:18px}
+  .watch li{margin:0 0 7px;font-size:14.5px}
+
+  footer{border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--faint);line-height:1.7}
+  footer p{margin:0 0 6px}
+
+  @media (max-width:600px){
+    body{padding:20px 12px 40px;font-size:15.5px}
+    h1{font-size:23px}
+    section.card{padding:15px 16px 12px}
+    .focus{padding:14px 16px 8px}
+    .tbl-wrap{margin-left:-4px;margin-right:-4px}
+  }
+  @media print{
+    body{background:#fff;padding:0;font-size:11pt}
+    section.card,.focus,.watch{box-shadow:none;break-inside:avoid}
+    a{color:#000;border-bottom:0}
+    .tbl-wrap{overflow:visible}
+  }
+
+  .notice{
+    background:#fdf6ec;border:1px solid #eadfcb;border-left:4px solid var(--gold);
+    border-radius:3px;padding:12px 18px;margin:0 0 22px;font-size:13.5px;color:#5d4a2f;line-height:1.7;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="./index.html">← 全部简报</a><span class="sep">·</span><a href="./archive.html">归档</a><span class="sep">·</span><a href="https://github.com/RuntaoZhuge/daily-news" target="_blank" rel="noopener">GitHub</a></nav>
+
+  <header class="top">
+    <div class="kicker">Daily Briefing · Melbourne</div>
+    <h1>世界、中国、澳洲与墨尔本：每日简报</h1>
+    <div class="meta">
+      <span>2026 年 11 月 23 日 · 星期一</span>
+      <span>第 13 期</span>
+      <span>生成于 07:45 AEDT</span>
+      <span>覆盖 11 月 22 日—23 日晨间</span>
+    </div>
+  </header>
+
+  <div class="focus">
+    <h2>今日焦点</h2>
+    <ol>
+      <li><b>COP31 谈判破裂，未通过最终协议</b>：加时两天后，欧盟等方拒绝接受土耳其与澳大利亚提出的草案，认为力度太弱；澳方首席谈判代表 Chris Bowen 称结果"非常令人失望"，草案及各项要素均无正式效力。</li>
+      <li><b>伊朗称打击巴林两处美军基地雷达</b>：革命卫队称以导弹与无人机击中 Al-Riffa、Awali Sakhir 两处基地的"爱国者"雷达；同日以媒称内塔尼亚胡正考虑绕过美国单独对伊动武，以军军情局警告或引发多线冲突。</li>
+      <li><b>墨尔本周末三起刺伤案，一人死亡两人重伤</b>：La Trobe Street 21 岁男子身亡、三名青少年被捕，Bourke Street 31 岁男子已被起诉，Broadmeadows 33 岁男子重伤。周一最高 22°C，上午有阵雨并可能伴雷暴。</li>
+    </ol>
+  </div>
+
+  <!-- 1 世界 -->
+  <section class="card s1">
+    <h2 class="sec"><span class="num">01</span>世界主要事件<span class="en">WORLD</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">COP31 加时后宣告破裂，未通过最终协议，草案不具正式效力。</span>
+        <span class="tag ok">已确认</span>
+        联合国气候大会 COP31 在土耳其安塔利亚结束，因化石燃料表述与适应资金出资目标无法达成共识，最终未通过协议。会议由土耳其与澳大利亚共同主持，澳方首席谈判代表 Chris Bowen 称结果"非常令人失望"，并指围绕燃料与气候资金的分歧是关键原因。世界资源研究所（WRI）称这是"政治领导的失败，而非《巴黎协定》的失败"；由于未获共识，安塔利亚草案及其各项要素均无正式地位。这意味着明年重启谈判时，本届几乎不构成可继承的文本基础。
+        <span class="src">来源：<a href="https://www.wri.org/news/statement-hollow-outcome-cop31-failure-political-leadership" target="_blank" rel="noopener">WRI 声明</a>｜<a href="https://video.sinovision.net/home/new_flash/202611/t20261122_67056.html" target="_blank" rel="noopener">美国中文网（引 Bowen 表态）</a>｜<a href="https://agenciabrasil.ebc.com.br/meio-ambiente/noticia/2026-11/com-impasse-sobre-combustiveis-fosseis-cop31-termina-sem-acordo-final" target="_blank" rel="noopener">Agência Brasil</a></span>
+      </li>
+      <li>
+        <span class="lead">伊朗革命卫队称以导弹与无人机打击巴林两处美军基地的"爱国者"雷达。</span>
+        <span class="tag ok">已确认</span>
+        革命卫队称，此次"混合攻势"于周六夜间针对巴林 Al-Riffa 与 Awali Sakhir 两处空军基地内美国陆军"爱国者"防空系统的雷达；并称当天早些时候击落一架 MQ-1"捕食者"与一架 MQ-9"死神"无人机。声明由伊方官方媒体 Sepah News 发布，美方尚未公布设施受损与人员情况。把目标锁定在雷达而非跑道或机库，是"致盲"而非"封锁"的打法：既制造实质性防空缺口，又为对方留下降级空间。
+        <span class="src">来源：<a href="http://www.china.org.cn/2026-11/22/content_118784477.shtml" target="_blank" rel="noopener">新华社（China.org.cn）</a>｜<a href="https://english.news.cn/20261122/ac51ccd497254cada79152e80b58d4a3/c.html" target="_blank" rel="noopener">Xinhua English</a></span>
+      </li>
+      <li>
+        <span class="lead">三架俄方飞行物进入波兰领空后坠落，北约称将"捍卫波兰每一寸领土"。</span>
+        <span class="tag ok">已确认</span>
+        波兰称，周五俄军空袭乌克兰期间，疑似两枚巡航导弹与一架喷气动力无人机进入领空并坠落，无人受伤。北约秘书长吕特周六在华沙表态，称这是"危险事件"，北约将捍卫波兰每一寸领土；波兰国防部长称将获盟友"强力支持"，北约理事会（NAC）周一召开特别会议。波方还警告，有关加里宁格勒遭无人机袭击的说法是俄方虚假信息。连续两周出现同类事件，正在把"误击"的默认解释挤压掉。
+        <span class="src">来源：<a href="https://f.aa.com.tr/en/europe/poland-expects-stronger-nato-border-protection-after-russian-airspace-violations-defense-minister/4133573" target="_blank" rel="noopener">Anadolu Agency</a>｜<a href="https://www.deutschlandfunk.de/nato-generalsekretaer-rutte-sichert-polen-unterstuetzung-zu-108.html" target="_blank" rel="noopener">Deutschlandfunk</a></span>
+      </li>
+      <li>
+        <span class="lead">俄军夜袭基辅以北 Dymer，五层公寓楼部分坍塌：1 人死亡、3 人受伤、14 人失联。</span>
+        <span class="tag ok">已确认</span>
+        袭击发生在距基辅约 45 公里的 Dymer，一栋五层住宅楼被击中；基辅州州长 Tkachenko 称救援仍在继续，伤者已增至 3 人，死亡 1 人。泽连斯基称过去一夜乌克兰 20 个州遭袭，Demydiv 一栋五层住宅入口被毁、9 人被疏散，另有 14 人下落不明。持续打击居民区而非仅电力设施，是冬季前"耗电+耗人"的双重施压，也是对防空拦截率的持续试探。
+        <span class="src">来源：<a href="https://www.bssnews.net/international/448845" target="_blank" rel="noopener">BSS（引法新社）</a>｜<a href="https://sana.sy/en/international/2360881/" target="_blank" rel="noopener">SANA</a></span>
+      </li>
+      <li>
+        <span class="lead">以媒称内塔尼亚胡正考虑未经美方批准单独袭击伊朗，军情局警告或引发多线冲突。</span>
+        <span class="tag tbd">待确认</span>
+        以色列方面消息称，看守政府总理内塔尼亚胡在等待特朗普决定的同时，正高度保密地讨论各种可行方案；以军军事情报局在近日一次闭门会议上警告，单独动武将把冲突外溢至黎巴嫩、叙利亚与加沙，招致真主党等多方同时卷入，这与内塔尼亚胡设想的"数天定点打击"明显不符。以国防军发言人办公室回应称，军方不对闭门会议言论置评。此前以媒第 13 频道已报道内塔尼亚胡对幕僚称对伊袭击"不可避免"。相关说法均出自匿名消息源，尚未获官方确认。
+        <span class="src">来源：<a href="https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=15584353488256211067" target="_blank" rel="noopener">央视新闻</a>｜<a href="https://www.trthaber.com/haber/dunya/israil-basini-netanyahu-kurmaylarina-irana-saldirinin-kacinilmaz-oldugunu-soyledi-963845.html" target="_blank" rel="noopener">TRT Haber</a></span>
+      </li>
+      <li>
+        <span class="lead">巴西南部遭"超级单体"风暴：4 人死亡、162 人受伤，逾 8,000 户民宅受损。</span>
+        <span class="tag ok">已确认</span>
+        南大河州农业城镇 Tupanciretã 约 2 万居民几乎全部被迫离开家园；民防部门称伤者从先前统计的 60 人增至 162 人，1 名住院伤者不治使死亡人数升至 4 人。国家气象局（Inmet）记录当地风速达每小时 114 公里，约 8,000 户民宅与多所学校、当地医院受损，数千根电线杆被吹倒。自 11 月 16 日以来，该州约 30 个市镇持续受强风、冰雹与暴雨影响。当局未排除现场曾形成龙卷风的可能。
+        <span class="src">来源：<a href="https://www.swissinfo.ch/chi/%e7%8c%9b%e7%83%88%e9%a3%8e%e6%9a%b4%e9%87%8d%e5%88%9b%e5%b7%b4%e8%a5%bf%e5%8d%97%e9%83%a8%e5%9f%8e%e9%95%87-%e9%85%bf4%e6%ad%bb162%e4%bc%a4/92419115" target="_blank" rel="noopener">SWI swissinfo（引法新社）</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 2 中国 -->
+  <section class="card s2">
+    <h2 class="sec"><span class="num">02</span>中国政治<span class="en">CHINA</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">习近平就老龄工作作出重要指示，提出"大力发展银发经济"，李强出席全国老龄工作会议并讲话。</span>
+        <span class="tag ok">官方发布</span>
+        全国老龄工作会议 18 日至 19 日在京召开，会上传达习近平重要指示：坚持政府、市场、社会、家庭协同发力，进一步加强老年人社会保障、养老服务、健康服务与社会参与。李强讲话强调"分层分类"，要求把握老年群体在年龄与健康状况、经济条件、养老方式、城乡区域分布上的差异，注重"老有所养"与"老有所为"统筹。民政部老龄工作司司长黄胜伟、国家医保局待遇保障司副司长张西凡分别在 22 日的报道中表态，后者提到将"有力有序建立长期护理保险制度"。把银发经济写进最高层指示，等于把老龄化从"支出项"改标为"产业项"。
+        <span class="src">来源：<a href="https://www.cncaprc.gov.cn/xwllxw/774027.jhtml" target="_blank" rel="noopener">中国老龄协会（新华社通稿）</a>｜<a href="http://china.cnr.cn/news/sz/20261122/t20261122_527879856.shtml" target="_blank" rel="noopener">央广网</a></span>
+      </li>
+      <li>
+        <span class="lead">财政部：1—10 月一般公共预算收入 195,671 亿元、同比增长 4.9%，"投资于人"相关支出增长较快。</span>
+        <span class="tag ok">官方发布</span>
+        其中税收收入 162,622 亿元、同比增长 6%，非税收入 33,049 亿元、同比下降 0.2%；中央本级收入 88,036 亿元、增长 7.5%，地方本级收入 107,635 亿元、增长 2.9%。11 月 22 日《新闻联播》将"投资于人相关支出增长较快"与收入平稳增长并列报道。税收快于非税、中央快于地方，说明收入质量在改善，但地方本级 2.9% 的增速仍偏弱，与土地出让收入承压相互印证。
+        <span class="src">来源：<a href="https://news.qq.com/rain/a/20261122A0C1H500" target="_blank" rel="noopener">新闻联播速览（11 月 22 日）</a>｜<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经周报</a></span>
+      </li>
+      <li>
+        <span class="lead">商务部 22 日表态：坚决反对美国 FCC 恶意打压中国电信企业在美运营。</span>
+        <span class="tag ok">官方发布</span>
+        商务部称，美国联邦通信委员会滥用监管权力、泛化所谓国家安全风险，在缺乏事实依据的情况下违反非歧视与公平竞争原则，持续推动中美在电信、通信与检测认证领域"脱钩断链"。声明把此事与"两国元首达成的重要共识"直接挂钩，措辞重于常规抗议。此前商务部已就美方限制"远程获取先进半导体"表态将采取反制措施。两条战线同时收紧，说明技术管制正从芯片向运营牌照延伸。
+        <span class="src">来源：<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经（引商务部表态）</a></span>
+      </li>
+      <li>
+        <span class="lead">10 月 70 城房价：一线新房环比由涨 0.1% 转为持平，一线二手涨 0.2%，一二三线同比降幅继续收窄。</span>
+        <span class="tag ok">官方发布</span>
+        一线新建商品住宅价格同比 -0.1%，降幅收窄 0.4 个百分点；一线二手住宅同比 -0.4%，降幅收窄 1.1 个百分点；二三线城市新房与二手环比仍下降。同比降幅收窄只说明"跌得慢了"，不等于转涨。环比只有一线二手为正，表明修复集中在核心城市的存量房，而非全国性回暖。
+        <span class="src">来源：<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经（引国家统计局数据）</a></span>
+      </li>
+      <li>
+        <span class="lead">工信部等六部门公布第二批 34 家领航级智能工厂，AI 场景应用比例超 70%。</span>
+        <span class="tag ok">官方发布</span>
+        名单于 19 日公布，小米汽车"AI 驱动的敏捷制造高端新能源汽车超级智能工厂"等入选；据统计，这批工厂开发工业智能体超 1,000 个，日均词元调用量超过 3 亿，AI 已从运营辅助向研发设计、工艺优化、生产作业与生产管理渗透。17 日，工信部还批复北京、河北、上海、江苏、浙江、安徽、湖北、广东 8 省市开展 6G 创新发展部省协同试点。制造端的 AI 落地指标，正从"上了多少套系统"转向"调用了多少词元"。
+        <span class="src">来源：<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经周报</a></span>
+      </li>
+      <li>
+        <span class="lead">中加经贸磋商：双方同意将初步联合安排的相关豁免措施延长 2 年，加方扩大对中国钢铝产品豁免。</span>
+        <span class="tag ok">官方发布</span>
+        商务部称，中方将相应依法进一步调整对加方部分农水产品采取的反歧视措施；双方并就电子商务合作、中资银行在加设立分支机构、优化营商环境等形成积极共识。在美方同期收紧半导体与电信限制的背景下，对加方向"松"、对美方向"紧"，是差别化处理不同贸易伙伴的典型手法。延长豁免而非取消措施，说明双方都保留了随时回调的杠杆。
+        <span class="src">来源：<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经（引商务部答记者问）</a></span>
+      </li>
+    </ul>
+
+    <div class="signal">
+      <h3>政策信号解读</h3>
+      <div class="sig-item">
+        <span class="k">① 老龄工作从"民生兜底"升级为"产业与内需"，观察点在长期护理保险。</span>
+        最高层指示把"大力发展银发经济"与"政府、市场、社会、家庭协同发力"并列，李强给出的方法论是"分层分类"——按健康状况、经济条件、养老方式与城乡分布分别施策，这与过去"统一标准、扩大覆盖"的思路不同。真正的落地抓手是医保局提到的长期护理保险制度：它同时决定失能老人支付能力与养老服务业的现金流。若该项在 2027 年前形成全国性制度框架，银发经济才会从概念转为可投资的赛道。
+      </div>
+      <div class="sig-item">
+        <span class="k">② 财政"投资于人"加快、固定资产投资 -8.1%，政策重心正从"投资于物"转向"投资于人"。</span>
+        1—10 月全国固定资产投资（不含农户）364,824 亿元、同比下降 8.1%，同期知识产权产品投资增长 9.2%，货物进出口总额 448,100 亿元、同比增长 20.0%。投资与贸易的剪刀差极大：外需读数强、内需投资弱。结合财政收入 4.9% 的增长与"投资于人相关支出增长较快"的表述，可以判断财政支出结构正在向社保、医疗、教育等民生项倾斜，而基建类投资的边际拉动被主动降低。
+      </div>
+      <div class="sig-item">
+        <span class="k">③ 房价"同比收窄、环比分化"，"止跌回稳"仍是分层过程。</span>
+        一线二手环比 +0.2% 是全国唯一确定的环比正项，一线新房环比则由 +0.1% 转为持平；二三线新房与二手环比继续下降。这说明政策效果集中在核心城市存量房，尚未传导到全国。用全国均价判断拐点会失真，更有意义的指标是一线与强二线的二手成交量能否连续三个月回升。
+      </div>
+      <p class="note">以上为分析判断，非官方表述；①②以已发布数据为基础，③含推论。</p>
+    </div>
+  </section>
+
+  <!-- 3 澳洲 -->
+  <section class="card s3">
+    <h2 class="sec"><span class="num">03</span>澳洲新闻<span class="en">AUSTRALIA</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">Newspoll：阿尔巴尼斯净支持率跌至 -31 创新低，泰勒首次在"首选总理"上反超。</span>
+        <span class="tag ok">已确认</span>
+        《澳大利亚人报》周一公布的 Newspoll 显示，近三分之二受访者不满总理表现；对韩森不满者接近一半，对泰勒不满者 46%。反对党前排议员 Michaelia Cash 称，结果说明选民"厌倦了工党的空话"。这是阿尔巴尼斯结束一系列海外峰会回国后收到的第一份全国民调，时点对其最后会期的议程设置不利。
+        <span class="src">来源：<a href="https://www.adelaidenow.com.au/news/breaking-news/anthony-albanese-hits-new-low-with-voters-according-to-latest-newspoll/news-story/8312a4c34adb965a6e2ebc92c6724a5e" target="_blank" rel="noopener">The Advertiser（引《澳大利亚人报》Newspoll）</a>｜<a href="https://www.canberratimes.com.au/story/9396092/crunch-time-for-key-laws-as-sun-sets-on-political-year/" target="_blank" rel="noopener">The Canberra Times（AAP）</a></span>
+      </li>
+      <li>
+        <span class="lead">联邦议会进入 2026 年最后会期，政府只有四天推动关键法案过关。</span>
+        <span class="tag ok">已确认</span>
+        两院返回堪培拉，政府需在休会前通过多项立法，包括国内天然气预留与资本利得税（CGT）相关调整。把争议法案压在年末最后一周，是"时间换空间"的常规打法：反对声浪来不及组织，议员也不愿把议程拖到明年。能否过关取决于交叉议员对天然气条款的容忍度，而这批议员正承受来自乡镇选区的双重压力。
+        <span class="src">来源：<a href="https://www.canberratimes.com.au/story/9396092/crunch-time-for-key-laws-as-sun-sets-on-political-year/" target="_blank" rel="noopener">The Canberra Times（AAP）</a></span>
+      </li>
+      <li>
+        <span class="lead">塔州 Flinders Island 警局外枪击：33 岁警长重伤，一名 20 多岁男子死亡，警方认定为"有针对性的袭击"。</span>
+        <span class="tag ok">官方发布</span>
+        塔州警方称，周六约 21:40，一名男性警长在 Whitemark 警局外、其车辆附近中弹，躯干受伤，先在本岛救治后转皇家霍巴特医院并接受手术，现处重症监护、情况稳定。警方随后在 Walker Street 附近发现一名 20 多岁男子尸体，同样死于枪伤，认为两起事件相关，局势已受控。经家属同意，警方确认受伤警长为 33 岁的 Michael Preshaw。案发地是人口不足千人的小岛社区，枪支来源与单人执勤的警务安排会成为调查焦点。
+        <span class="src">来源：<a href="https://www.police.tas.gov.au/news-events/media-releases/crime-scene-investigations-continue-in-flinders-island-incident/" target="_blank" rel="noopener">Tasmania Police</a>｜<a href="https://www.examiner.com.au/story/9395862/officer-wounded-man-killed-in-remote-island-shootings/" target="_blank" rel="noopener">The Examiner（AAP）</a></span>
+      </li>
+      <li>
+        <span class="lead">One Nation 拟将人道主义签证从每年 2 万削减至 2,000，该党委托民调称 72% 澳人支持。</span>
+        <span class="tag ok">已确认</span>
+        该计划本周三公布，移民部长 Tony Burke 回应称，砍掉九成难民项目会让偷渡更具吸引力、反而利好人口贩运者。One Nation 委托的民调显示，逾半数工党选民与近四分之三海外出生受访者支持削减。委托方自费民调需要打折看，但"跨党派、跨移民背景"的支持结构若成立，会明显压缩工党在移民议题上的回旋空间。
+        <span class="src">来源：<a href="https://www.centralwesterndaily.com.au/story/9395927/one-nation-refugee-cut-deemed-a-win-for-traffickers/" target="_blank" rel="noopener">Central Western Daily（AAP）</a></span>
+      </li>
+      <li>
+        <span class="lead">AFR/RedBridge 民调：联盟党初选 33%、One Nation 23%、工党跌至 22% 的历史低点。</span>
+        <span class="tag ok">已确认</span>
+        《澳大利亚金融评论》报道的这轮调查显示，联盟党初选较上次升 2 个百分点，对第二名 One Nation 领先 10 个百分点，工党下降 2 个百分点。不过另一家媒体引用的同系列调查为联盟党 31%、工党 23%、One Nation 22%，不同转载版本存在 1—2 个百分点的差异，具体数字应以原始发布为准。距 11 月 28 日投票不足一周，工党把资源集中到 Niddrie、Prahran 一类差距在个位数百分点的边缘席位，而非追求全州总票数。
+        <span class="src">来源：<a href="https://afr-prod.ffxblue.com.au/politics/labor-confronts-the-revenge-of-aspirational-voters-20261122-p61ey4" target="_blank" rel="noopener">The Australian Financial Review</a>｜<a href="https://www.newcastleherald.com.au/story/9395793/labor-shores-up-heartland-as-election-loss-firms/" target="_blank" rel="noopener">Newcastle Herald（AAP）</a></span>
+      </li>
+      <li>
+        <span class="lead">COP31 破裂，澳方首席谈判代表 Chris Bowen 称"非常令人失望"。</span>
+        <span class="tag ok">已确认</span>
+        澳大利亚与土耳其共同主持本届会议，Bowen 代表澳方主导谈判进程；欧盟及其他与会方拒绝接受主席国提出的最终草案，认为其力度不足以推动应对全球变暖的行动。对阿尔巴尼斯政府而言，这是一次"主办即担责"的失败：国内气候信誉的争论会随选举周期升温。澳方此前把海洋与气候挂钩列为联合国外交重点，如今缺少可展示的文本成果。
+        <span class="src">来源：<a href="https://video.sinovision.net/home/new_flash/202611/t20261122_67056.html" target="_blank" rel="noopener">美国中文网（引 Bowen 表态）</a>｜<a href="https://www.wri.org/news/statement-hollow-outcome-cop31-failure-political-leadership" target="_blank" rel="noopener">WRI 声明</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4 墨尔本 -->
+  <section class="card s4">
+    <h2 class="sec"><span class="num">04</span>墨尔本新闻<span class="en">MELBOURNE</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">周一最高 22°C、最低约 14°C，上午有中等概率阵雨并可能伴雷暴，午后转西至西北风 20—30 公里/小时。</span>
+        <span class="tag ok">官方发布</span>
+        气象局对墨尔本地区的预报为：上午多云有阵雨、可能有雷暴，日间转晴；风向由西至西北、下午转西至西南，风力 20—30 公里/小时，降雨概率 50%。周二转多云，最高约 16°C、最低 7°C，风力明显减弱。周末 31°C 的高温已被冷空气替换，日间温差接近 10°C，早晚通勤需加衣。
+        <span class="src">来源：<a href="https://www.bom.gov.au/places/vic/melbourne/forecast/" target="_blank" rel="noopener">Bureau of Meteorology</a>｜<a href="https://baidu.weather.com.cn/mweather15d/601060101.shtml" target="_blank" rel="noopener">中国天气网（转中央气象台数据）</a></span>
+      </li>
+      <li>
+        <span class="lead">墨尔本周末三起互不相关的刺伤案：一人死亡、两人重伤，一名 31 岁男子已被起诉、三名青少年被控。</span>
+        <span class="tag ok">官方发布</span>
+        维州警方称，周六约 20:40，21 岁 Narre Warren 男子在 La Trobe Street（近 Elizabeth Street）被刺，送医后不治；一名 17 岁少年与 18、19 岁两名男子在附近被捕，第四名驾车离开的男子仍在追查。同日约 14:30，24 岁男子在 Bourke Street（近 Elizabeth Street）被刺重伤，31 岁男子周日上午在 Reservoir 的 CT Barling Reserve 附近被公众认出后被捕，已被控意图抢劫、故意造成严重伤害与故意伤害罪，还押候审。约 21:05，Broadmeadows 的 Pascoe Vale Road 一间快餐店外发生两女两男争执，33 岁男子被刺重伤，后在一辆车内、Upfield 火车站附近被发现，无人被捕，警方认为双方相识。三案在时间与地点上互不关联，但集中发生在投票日前一周。
+        <span class="src">来源：<a href="https://www.police.vic.gov.au/man-charged-following-cbd-stabbing-0" target="_blank" rel="noopener">Victoria Police</a>｜<a href="https://newsapp.abc.net.au/news/2026-11-22/melbourne-three-stabbings-one-fatal-victoria-police/107413738" target="_blank" rel="noopener">ABC News</a></span>
+      </li>
+      <li>
+        <span class="lead">周六凌晨 Brooklyn 路口一男子被撞身亡，维州今年道路死亡人数升至 256。</span>
+        <span class="tag ok">官方发布</span>
+        事故约 4:30 发生在 Geelong Road 与 Docklands Highway 交汇处，被撞男子因伤势过重当场死亡，身份待确认；肇事司机留在现场并配合调查，事故原因仍在调查中。维州警方统计，截至本周该州今年已有 256 人在道路交通事故中丧生。凌晨时段、主干道交汇口、行人——这三个要素在本州致命事故中反复出现，也是警方呼吁提供行车记录仪影像的常见场景。
+        <span class="src">来源：<a href="https://www.sydneytoday.com/content-1025574052045003" target="_blank" rel="noopener">今日悉尼（引 7News）</a></span>
+      </li>
+      <li>
+        <span class="lead">周日下午维州东北部强雷暴警告：破坏性大风与大冰雹，Mt Hotham 录得 122 公里/小时阵风。</span>
+        <span class="tag ok">官方发布</span>
+        气象局于 16:05 对 East Gippsland、North East 及 West and South Gippsland 部分地区发布强雷暴警告，称地表槽在不稳定气团中触发强对流，风暴向东南移动；可能受影响地点包括 Corryong、Falls Creek、Dargo、Mt Hotham 与 Omeo。Mt Hotham 在 15:44 录得 122 公里/小时阵风。山区与东部林区需防倒木、断电与道路封闭，露营与徒步人群应避开山脊与河谷。
+        <span class="src">来源：<a href="https://ewn.com.au/alerts/alert.aspx?alerturl=vic-severe-thunderstorm-warning-large-737350" target="_blank" rel="noopener">EWN（引气象局警告）</a>｜<a href="http://emergency.vic.gov.au/public/event%2Fincident%2FIDV21033%2Fe1b2c5a858f171eb4d2d677505e6470a.html" target="_blank" rel="noopener">VicEmergency</a></span>
+      </li>
+      <li>
+        <span class="lead">选前最后一周，州长 Carroll 转攻此前安全的席位，治安取代"医疗私有化"成为对手主攻方向。</span>
+        <span class="tag ok">已确认</span>
+        Carroll 周日走访医院与锡克教寺庙，其间在东南区一次拍照活动中失手掉了香肠；他否认政府的"医疗私有化"恐吓式宣传未能奏效。反对党在周末连续持刀案后集中打治安牌。距 11 月 28 日投票不足一周，工党要守的是差距在个位数百分点的边缘席位，而非全州总票数，因此资源会继续向西北与东南集中。
+        <span class="src">来源：<a href="https://www.canberratimes.com.au/story/9395793/labor-shores-up-heartland-as-election-loss-firms/" target="_blank" rel="noopener">The Canberra Times（AAP）</a>｜<a href="https://afr-prod.ffxblue.com.au/politics/labor-confronts-the-revenge-of-aspirational-voters-20261122-p61ey4" target="_blank" rel="noopener">The Australian Financial Review</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 5 科技 -->
+  <section class="card s5">
+    <h2 class="sec"><span class="num">05</span>科技与 AI<span class="en">TECH</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">SEC 对英伟达会计实务的调查处于早期阶段，《纽约时报》称可能以不起诉收场。</span>
+        <span class="tag ok">已确认</span>
+        《纽约时报》周六引述知情人士称调查仍属初期，《华尔街日报》本周较早时亦报道此事，但未能确定具体焦点；报道明确，调查可能以不对公司提出任何指控而结束。此事叠加黄仁勋 11 月 11 日辞去总裁、CEO 与董事职务——公司由 CFO Colette Kress 任临时 CEO，董事会已启动正式遴选，并接触过 Arm CEO Rene Haas 等外部人选。把"人事"与"会计"两条线同时悬着，是估值最难定价的状态：任何一条恶化都会触发第二轮回撤。
+        <span class="src">来源：<a href="https://www.bssnews.net/international/448648" target="_blank" rel="noopener">BSS（引法新社）</a>｜<a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm" target="_blank" rel="noopener">NVIDIA 8-K（SEC）</a>｜<a href="https://en.fnnews.com/news/202611191013447605" target="_blank" rel="noopener">The Financial News</a></span>
+      </li>
+      <li>
+        <span class="lead">亚马逊接近以逾 70 亿美元收购以色列 AI 初创 Decart，含对赌后总额可达约 75 亿美元。</span>
+        <span class="tag tbd">待确认</span>
+        据 Calcalist 18 日报道，交易对价由现金、股票与递延付款构成，最早可能在上周末敲定，部分对价取决于业绩目标；三名联合创始人同意留任亚马逊五年，且不创办竞争业务。Decart 的软件可提升模型运行效率、释放芯片算力，被视为 AWS 在算力效率上对抗英伟达的一环。此前 Anthropic 曾放弃、英伟达也未接手，两家公司均未确认交易，仍存在谈崩可能。
+        <span class="src">来源：<a href="https://dealroom.co/news/174312-amazon-nears-7-5b-deal-for-israeli-ai-startup-decart/" target="_blank" rel="noopener">Dealroom（引 Calcalist）</a>｜<a href="https://www.163.com/dy/article/LCA7CB5105568W0A.html" target="_blank" rel="noopener">新浪财经（网易转载）</a></span>
+      </li>
+      <li>
+        <span class="lead">OpenAI 称其模型改写了 AMD 旗舰 GPU 的电路代码，能效最高提升 14%，部分改动已进入流片。</span>
+        <span class="tag tbd">待确认</span>
+        OpenAI 称模型改写了 SystemVerilog RTL，由 Synopsys 工具验证每次改写保持行为等价，约一年的设计进展被压缩到不足五个月；部分改动已进入已送交制造的芯片设计。所有数字均来自 OpenAI，AMD 未公布任何对应数据。这类"AI 设计芯片"的宣称，关键不在百分比，而在能否复现、以及在量产芯片上是否成立——目前两者都还没有第三方证据。
+        <span class="src">来源：<a href="https://aitoolsrecap.com/Blog/ai-news-november-22-2026" target="_blank" rel="noopener">AIToolsRecap（11 月 22 日汇总）</a></span>
+      </li>
+      <li>
+        <span class="lead">Runway 把 270 亿参数视频模型改造成开放权重"世界模型"，用于驱动真实机械臂。</span>
+        <span class="tag tbd">待确认</span>
+        据其发布，Praxis-1 将视频基础模型转为开放权重世界模型，由一个小的"动作专家"读取模型内部状态来控制真实的 Franka 机械臂。公司称在 RoboLab-120 基准上取得开源第一，但未公布分数、下载地址或许可证。视频模型转向机器人控制，是"世界模型"叙事最直接的落地路径；在缺少可核验材料时，只能算方向性信号而非可用成果。
+        <span class="src">来源：<a href="https://aitoolsrecap.com/Blog/ai-news-november-22-2026" target="_blank" rel="noopener">AIToolsRecap</a></span>
+      </li>
+      <li>
+        <span class="lead">黄仁勋去留未定之际，AMD 补强 ROCm、Google 推进 TPU 外延，AWS 与微软扩大自研芯片。</span>
+        <span class="tag ok">已确认</span>
+        报道称，OpenAI、Anthropic 与 Meta 此前均表示会在模型推理中采用 AMD 芯片；Google 首次与 Oracle 在 TPU 上展开云合作，AWS 与微软则在扩大自研加速器的应用范围。按营收计，英伟达规模约为 AMD 的 8 倍，主导地位仍在，但"单一供应商+单一叙事"的溢价正在被拆解。客户多源化一旦成势，受影响的不只是英伟达的毛利，还有整条以它为中心的估值链。
+        <span class="src">来源：<a href="https://www.digitaltoday.co.kr/cn/view/129078/full-court-press-against-nvidia-without-jensen-huang-ai-chip-war-enters-new-phase" target="_blank" rel="noopener">Digital Today</a>｜<a href="https://thefinancialexpress.com.bd/sci-tech/openai-plans-to-buy-googles-ai-chips-the-information-reports" target="_blank" rel="noopener">The Financial Express（引路透）</a></span>
+      </li>
+      <li>
+        <span class="lead">Anthropic IPO 正式收官：11.27 亿股 A 类股、每股 83 美元，承销商 1.47 亿股超额配售全额行使。</span>
+        <span class="tag ok">已确认</span>
+        按此计算，发行总额约 935 亿美元；公司此前同步完成约 260 亿美元私募融资，参与者包括微软、英伟达与谷歌。股价周五跌 8.5%，期权自本周一开始交易，波动率预计很高。巨额发行与上市后快速回落并存，说明市场对"AI 龙头"的定价已从稀缺性转向现金流与竞争格局。
+        <span class="src">来源：<a href="https://aitoolsrecap.com/Blog/ai-news-november-22-2026" target="_blank" rel="noopener">AIToolsRecap</a>｜<a href="https://stockhead.com.au/news/rise-and-shine-everything-you-need-to-know-before-the-asx-opens-930/" target="_blank" rel="noopener">Stockhead</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 6 经济 -->
+  <section class="card s6">
+    <h2 class="sec"><span class="num">06</span>世界经济<span class="en">ECONOMY</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">ASX 200 期货周一早 7 时（AEDT）跌 0.5%，上周指数累跌约 5%。</span>
+        <span class="tag ok">已确认</span>
+        Stockhead 报道，澳东时间周一 7 时，ASX 200 期货下跌 0.5%；此前一周 ASX 200 累跌约 5%，周五收于 8,592.60（-1.58%）。上周五美股纳指 -5.28%、标普 500 -3.70%，为澳股开盘再添压力。澳指权重集中于银行与矿业，在科技股回撤中缺少缓冲；而铜价崩塌又把矿业拖进来，形成"两头受压"。
+        <span class="src">来源：<a href="https://stockhead.com.au/news/rise-and-shine-everything-you-need-to-know-before-the-asx-opens-930/" target="_blank" rel="noopener">Stockhead</a></span>
+      </li>
+      <li>
+        <span class="lead">铜价较 9 月高点跌逾 20%，必和必拓上周跌 15%、Freeport-McMoRan 跌 22%。</span>
+        <span class="tag ok">已确认</span>
+        "数据中心要电、电要铜"曾是今年最顺畅的一条逻辑，如今反噬：铜价从 9 月峰值回落逾两成，最新报约 10,970 美元/吨、单日 -2.64%。必和必拓上周跌 15%，Freeport-McMoRan 跌 22%。问题不在逻辑错，而在所有人都想到了同一条逻辑——拥挤交易在流动性收缩时最先被平仓，且这次连"实物需求"的故事也没能托住价格。
+        <span class="src">来源：<a href="https://stockhead.com.au/news/rise-and-shine-everything-you-need-to-know-before-the-asx-opens-930/" target="_blank" rel="noopener">Stockhead</a></span>
+      </li>
+      <li>
+        <span class="lead">金价跌 2.5% 至 3,535 美元/盎司，白银跌 3.9%；国内金饰克价降至 1,056—1,068 元。</span>
+        <span class="tag ok">已确认</span>
+        本周国际金价接连失守 3,900、3,800、3,700、3,600 美元四道整数关口；11 月 21 日，国内多家黄金珠宝品牌下调足金饰品报价，部分降至每克 1,056—1,068 元，较前一日每克降 20—34 元。投资者为筹措现金而卖出黄金，是流动性冲击的典型特征，而非避险需求消失。国内金饰跟跌通常会同时刺激婚庆刚需与投资性购买，上海多家商圈门店客流已明显增多。
+        <span class="src">来源：<a href="https://stockhead.com.au/news/rise-and-shine-everything-you-need-to-know-before-the-asx-opens-930/" target="_blank" rel="noopener">Stockhead</a>｜<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经周报</a></span>
+      </li>
+      <li>
+        <span class="lead">美元指数触及 19 个月高位 103.97，澳元一度跌至 10 个月低点。</span>
+        <span class="tag ok">已确认</span>
+        美联储 10 月会议纪要显示，几乎所有与会者认为进一步加息可能必要，个别官员对 12 月超过 25 个基点的动作持开放态度；市场定价未来三次会议约 60 个基点。美元指数 11 月 19 日升至 103.97，为 2025 年 4 月以来最高；澳元因就业数据疲软跌至 10 个月低点，最新报 0.6630（+0.30%）；日元在 159.56 附近，逼近 160 关口。强美元叠加强加息预期，是本轮全球估值压缩的总闸门。
+        <span class="src">来源：<a href="https://www.marketscreener.com/news/us-dollar-hits-19-month-peak-aussie-drops-after-soft-jobs-data-ce785eddd188f625" target="_blank" rel="noopener">MarketScreener（引路透）</a>｜<a href="https://ca.investing.com/analysis/more-dollar-gains-helped-by-hawkish-fed-minutes-200629368" target="_blank" rel="noopener">Investing.com</a></span>
+      </li>
+      <li>
+        <span class="lead">中国 10 月规上工业增加值 +4.8%、服务业生产指数 +4.6%；1—10 月固投 -8.1%、进出口 +20.0%。</span>
+        <span class="tag ok">官方发布</span>
+        1—10 月社会消费品零售总额 +2.5%（其中服务零售 +4.9%），固定资产投资 364,824 亿元、同比 -8.1%，其中知识产权产品投资 +9.2%；10 月城镇调查失业率 5.1%，环比下降 0.1 个百分点。投资与贸易的剪刀差极大：外需读数强、内需投资弱。机构据此预判 12 月政治局会议与中央经济工作会议基调偏积极，2027 年 GDP 目标或定在"4.5% 左右"、赤字率不低于 4%——这属于预测而非官方口径。
+        <span class="src">来源：<a href="https://www.cnfin.com/hb-lb/detail/20261122/4498694_1.html" target="_blank" rel="noopener">新华财经（引国家统计局）</a>｜<a href="https://www.sohu.com/a/1104908268_122014422" target="_blank" rel="noopener">国盛宏观（搜狐转载）</a></span>
+      </li>
+      <li>
+        <span class="lead">本周数据密集：周一出全球 PMI，周二美国消费者信心，周三美国 GDP、通胀与就业，周四感恩节休市。</span>
+        <span class="tag ok">已确认</span>
+        美股周四因感恩节休市、周五提前收盘，流动性变薄会放大波动，也会让同一份数据的价格冲击更剧烈。Anthropic 期权周一开始交易，为 AI 板块再添一个高波动工具。对澳股而言，周三的美国通胀与就业数据是决定下周方向的关键；对 A 股与港股，月末官方 PMI 是检验"财政先行"成效的第一个硬指标。
+        <span class="src">来源：<a href="https://stockhead.com.au/news/rise-and-shine-everything-you-need-to-know-before-the-asx-opens-930/" target="_blank" rel="noopener">Stockhead</a></span>
+      </li>
+    </ul>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>指标</th><th>最新</th><th>变动 / 说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ASX 200</td>
+            <td class="num">8,592.60</td>
+            <td>-1.58%<span class="sub">上周累跌约 5%；周一早 7 时期货 -0.5%</span></td>
+          </tr>
+          <tr>
+            <td>标普 500</td>
+            <td class="num">6,910.39</td>
+            <td>-3.70%<span class="sub">七连跌，较近期高点回撤逾 10%</span></td>
+          </tr>
+          <tr>
+            <td>纳斯达克综指</td>
+            <td class="num">22,617.73</td>
+            <td>-5.28%<span class="sub">周线约 -10%</span></td>
+          </tr>
+          <tr>
+            <td>黄金</td>
+            <td class="num">3,535 美元/盎司</td>
+            <td>-2.51%<span class="sub">本周连破 3,900 / 3,800 / 3,700 / 3,600 四关</span></td>
+          </tr>
+          <tr>
+            <td>白银</td>
+            <td class="num">41.19 美元/盎司</td>
+            <td>-3.86%<span class="sub">与黄金同步去杠杆</span></td>
+          </tr>
+          <tr>
+            <td>布伦特原油</td>
+            <td class="num">92.57 美元/桶</td>
+            <td>+0.64%<span class="sub">WTI 83.41 美元，+1.18%</span></td>
+          </tr>
+          <tr>
+            <td>铜</td>
+            <td class="num">10,970 美元/吨</td>
+            <td>-2.64%<span class="sub">较 9 月高点跌逾 20%</span></td>
+          </tr>
+          <tr>
+            <td>比特币</td>
+            <td class="num">58,501 美元</td>
+            <td>-0.46%<span class="sub">与 AI 股同步去杠杆</span></td>
+          </tr>
+          <tr>
+            <td>澳元/美元</td>
+            <td class="num">0.6630</td>
+            <td>+0.30%<span class="sub">本周曾创 10 个月低点</span></td>
+          </tr>
+          <tr>
+            <td>美元指数</td>
+            <td class="num">103.97</td>
+            <td>19 个月高位<span class="sub">11 月 19 日；日元 159.56 逼近 160</span></td>
+          </tr>
+          <tr>
+            <td>美国 10 年期国债</td>
+            <td class="num">4.92%</td>
+            <td>-12 个基点<span class="sub">2 年期 4.63%；避险买盘回归</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="watch">
+    <h2>明日关注</h2>
+    <ul>
+      <li>COP31 破裂后的追责与替代路径：欧盟是否推动明年重启谈判，澳方国内气候信誉争论如何发酵。</li>
+      <li>北约理事会周一对波兰领空事件的讨论，以及东翼防空与拦截规则的调整。</li>
+      <li>伊朗—以色列—美国三角：内塔尼亚胡是否在未获美方批准下动武，伊朗是否再次打击美军基地。</li>
+      <li>维州大选最后五天：提前投票率与 Niddrie、Prahran 等边缘席位的偏好票流向；治安议题的边际效应。</li>
+      <li>联邦议会最后会期：天然气预留与 CGT 调整能否在四天内过关，Newspoll 新低对议程的挤压。</li>
+      <li>周一全球 PMI 与周三美国 GDP、通胀、就业数据；ASX 200 能否守住 8,500。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>本期基于公开报道整理，链接指向原始来源。标注“传闻 / 未官宣”的信息未经官方确认，“待确认”表示数字或细节尚缺一手来源。</p>
+    <p>中国政治板块的“政策信号解读”为分析判断，不代表官方立场。本简报仅供信息参考，不构成投资建议。</p>
+    <p>生成时间：2026-11-23 07:45 AEDT · 覆盖 11 月 22 日—23 日晨间 · 第 13 期</p>
+    <p style="margin-top:10px"><a href="./index.html">← 返回全部简报</a> · <a href="./archive.html">查看归档</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
