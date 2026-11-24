@@ -17,6 +17,7 @@ ROOT = Path(__file__).parent
 ISSUE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\.html$")
 STYLE_RE = re.compile(r"<style>.*?</style>", re.S)
 BODY_RE = re.compile(r"<body>(.*?)</body>", re.S)
+CHART_RE = re.compile(r'(<div class="chart"[^>]*>)(.*?)(</div>)', re.S)
 
 WEEKDAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
 
@@ -78,21 +79,175 @@ def load_issues() -> list[dict]:
     return issues
 
 
-def sync_issue_styles() -> int:
-    """Inline assets/issue.css into every issue file. Returns files changed."""
+def _chart_pairs(raw: str) -> list[tuple[str, float]]:
+    """Parse chart data: 'Label|1.8|Label|-0.7'."""
+    parts = [x.strip() for x in html.unescape(raw).split("|")]
+    pairs: list[tuple[str, float]] = []
+    for i in range(0, len(parts) - 1, 2):
+        label = parts[i]
+        try:
+            value = float(parts[i + 1])
+        except ValueError:
+            continue
+        if label:
+            pairs.append((label, value))
+    return pairs
+
+
+def _fmt_value(value: float, unit: str, decimals: int = 1, signed: bool = True) -> str:
+    sign = "+" if signed and value > 0 else ""
+    text = f"{sign}{value:.{decimals}f}"
+    return text + unit
+
+
+def _stack_class(label: str, index: int = 0) -> str:
+    if any(k in label for k in ("涨", "上升", "增加", "流入")):
+        return "up"
+    if any(k in label for k in ("跌", "下降", "减少", "流出")):
+        return "down"
+    if any(k in label for k in ("平", "不变", "持平")):
+        return "flat"
+    # 非涨跌语义的构成图：按顺序分配强调色，避免全部灰色
+    return ("accent", "green", "blue", "violet")[index % 4]
+
+
+def render_chart(attrs: dict[str, str]) -> str:
+    """Render a compact HTML/CSS chart from data-* attributes.
+
+    Supported kinds:
+      bars  — diverging horizontal bars for percentage changes
+      stack — one stacked proportion bar with a legend
+    """
+    kind = attrs.get("chart", "")
+    title = html.escape(attrs.get("title", "").strip())
+    sub = html.escape(attrs.get("sub", "").strip())
+    note = html.escape(attrs.get("note", "").strip())
+    pairs = _chart_pairs(attrs.get("values", ""))
+    if not title or not pairs:
+        return ""
+
+    sub_html = f'<span class="chart-sub">{sub}</span>' if sub else ""
+    note_html = f'<p class="chart-note">{note}</p>' if note else ""
+
+    if kind == "bars":
+        unit = html.escape(attrs.get("unit", "%"))
+        try:
+            decimals = max(0, min(2, int(attrs.get("decimals", "1"))))
+        except ValueError:
+            decimals = 1
+        values = [v for _, v in pairs]
+        max_pos = max([v for v in values if v > 0], default=0.0)
+        max_neg = abs(min([v for v in values if v < 0], default=0.0))
+
+        if max_pos and max_neg:
+            # 给负值留出空间，但不要把正值挤到右半边
+            zero = max(10.0, min(45.0, max_neg / (max_pos + max_neg) * 100.0 + 5.0))
+        elif max_neg:
+            zero = 100.0
+        else:
+            zero = 0.0
+
+        scale = float("inf")
+        if max_pos:
+            scale = min(scale, (100.0 - zero - 2.0) / max_pos)
+        if max_neg:
+            scale = min(scale, (zero - 2.0) / max_neg)
+        if scale == float("inf"):
+            scale = 0.0
+
+        rows = []
+        for label, value in pairs:
+            width = abs(value) * scale
+            if value < 0:
+                left = zero - width
+                cls = "neg"
+            else:
+                left = zero
+                cls = "pos"
+            rows.append(
+                f'          <li class="bar-row">'
+                f'<span class="bar-label">{html.escape(label)}</span>'
+                f'<span class="bar-track" style="--zero:{zero:.1f}%">'
+                f'<span class="bar-fill {cls}" style="left:{left:.2f}%;width:{width:.2f}%"></span>'
+                f"</span>"
+                f'<span class="bar-value {cls}">{_fmt_value(value, unit, decimals)}</span>'
+                f"</li>"
+            )
+        body = (
+            f'        <ul class="bars">\n' + "\n".join(rows) + "\n        </ul>"
+        )
+    elif kind == "stack":
+        unit = html.escape(attrs.get("unit", ""))
+        total = sum(abs(v) for _, v in pairs) or 1.0
+        segs = []
+        legend = []
+        for index, (label, value) in enumerate(pairs):
+            pct = abs(value) / total * 100
+            cls = _stack_class(label, index)
+            segs.append(
+                f'<span class="stack-seg {cls}" style="width:{pct:.2f}%" '
+                f'title="{html.escape(label)} {_fmt_value(value, unit, 0, signed=False)}"></span>'
+            )
+            legend.append(
+                f'<span class="stack-key"><i class="dot {cls}"></i>{html.escape(label)} '
+                f"<b>{_fmt_value(value, unit, 0, signed=False)}</b>"
+                f'<span class="stack-pct">{pct:.0f}%</span></span>'
+            )
+        body = (
+            '        <span class="stack-track">'
+            + "".join(segs)
+            + "</span>\n"
+            + '        <p class="stack-legend">'
+            + "".join(legend)
+            + "</p>"
+        )
+    else:
+        return ""
+
+    aria = title + (f"，{sub}" if sub else "")
+    return (
+        f'<figure class="chart-figure" role="img" aria-label="{aria}">\n'
+        f'  <figcaption><span class="chart-title">{title}</span>{sub_html}</figcaption>\n'
+        f"{body}\n"
+        f"{'  ' + note_html + chr(10) if note_html else ''}"
+        f"</figure>"
+    )
+
+
+def inject_charts(text: str) -> tuple[str, int]:
+    """Replace the inside of every <div class="chart" data-...> with rendered HTML."""
+    count = 0
+
+    def repl(m: re.Match) -> str:
+        nonlocal count
+        attrs = dict(re.findall(r'data-([\w-]+)="([^"]*)"', m.group(1)))
+        block = render_chart(attrs)
+        if not block:
+            return m.group(0)
+        count += 1
+        return m.group(1) + "\n" + block + "\n" + m.group(3)
+
+    return CHART_RE.sub(repl, text), count
+
+
+def sync_issues() -> tuple[int, int]:
+    """Inline assets/issue.css and rendered charts into every issue file."""
     css = (ROOT / "assets" / "issue.css").read_text(encoding="utf-8").strip()
     changed = 0
+    charts = 0
     for p in sorted(ROOT.iterdir()):
         if not (p.is_file() and ISSUE_RE.match(p.name)):
             continue
         text = p.read_text(encoding="utf-8")
-        if not STYLE_RE.search(text):
-            continue
-        new = STYLE_RE.sub(lambda _: "<style>\n%s\n</style>" % css, text, count=1)
+        new = text
+        if STYLE_RE.search(new):
+            new = STYLE_RE.sub(lambda _: "<style>\n%s\n</style>" % css, new, count=1)
+        new, n = inject_charts(new)
+        charts += n
         if new != text:
             p.write_text(new, encoding="utf-8")
             changed += 1
-    return changed
+    return changed, charts
 
 
 def human_date(iso: str) -> str:
@@ -236,7 +391,7 @@ FOOT = """  <footer>
 
 
 def main() -> None:
-    restyled = sync_issue_styles()
+    restyled, charts = sync_issues()
     issues = load_issues()
     if not issues:
         raise SystemExit("no issues found: expected YYYY-MM-DD.html files")
@@ -265,7 +420,7 @@ def main() -> None:
     )
     print(
         f"built index.html, archive.html, feed.json from {len(issues)} issue(s); "
-        f"restyled {restyled} issue file(s)"
+        f"restyled {restyled} issue file(s); rendered {charts} chart(s)"
     )
 
 
