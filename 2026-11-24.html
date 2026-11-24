@@ -247,6 +247,77 @@ ul.news>li::after{content:"";display:block;clear:both}
 .sig-item:last-child{margin-bottom:0}
 .sig-item .k{color:var(--ink);font-weight:650}
 
+/* ---------- charts ---------- */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 20px}
+.chart{min-width:0}
+.chart-figure{
+  margin:0;height:100%;
+  background:linear-gradient(180deg,var(--card),var(--paper));
+  border:1px solid var(--line);border-radius:15px;
+  padding:18px 20px 16px;
+  box-shadow:0 1px 2px rgba(60,45,30,.04);
+}
+.chart-figure figcaption{display:flex;flex-direction:column;gap:3px;margin:0 0 16px}
+.chart-title{
+  font-family:var(--serif);font-size:16px;font-weight:600;
+  line-height:1.35;letter-spacing:-.006em;color:var(--ink);
+}
+.chart-sub{
+  font-family:var(--sans);font-size:10px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
+}
+.bars{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.bar-row{display:grid;grid-template-columns:86px 1fr 54px;gap:10px;align-items:center}
+.bar-label{
+  font-family:var(--sans);font-size:11.5px;line-height:1.2;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bar-track{
+  position:relative;height:8px;border-radius:999px;
+  background:rgba(154,143,128,.14);
+}
+.bar-track::before{
+  content:"";position:absolute;top:-3px;bottom:-3px;left:var(--zero,0%);
+  width:1px;background:var(--line-2);
+}
+.bar-fill{position:absolute;top:0;height:8px;border-radius:999px}
+.bar-fill.pos{background:linear-gradient(90deg,#6b947f,var(--green))}
+.bar-fill.neg{background:linear-gradient(90deg,#d59174,var(--accent))}
+.bar-value{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+  text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.bar-value.pos{color:var(--green)}
+.bar-value.neg{color:var(--accent)}
+.chart-note{
+  margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);
+  font-family:var(--sans);font-size:10.5px;line-height:1.6;color:var(--faint);
+}
+.stack-track{
+  display:flex;height:22px;border-radius:999px;overflow:hidden;
+  background:var(--line);margin:4px 0 0;
+}
+.stack-seg{display:block;height:100%}
+.stack-seg.up{background:linear-gradient(90deg,#6b947f,var(--green))}
+.stack-seg.down{background:linear-gradient(90deg,#d59174,var(--accent))}
+.stack-seg.flat{background:var(--line-2)}
+.stack-seg.accent{background:linear-gradient(90deg,#d59174,var(--accent))}
+.stack-seg.green{background:linear-gradient(90deg,#6b947f,var(--green))}
+.stack-seg.blue{background:linear-gradient(90deg,#9dbdd6,var(--blue))}
+.stack-seg.violet{background:linear-gradient(90deg,#b4a3d0,var(--violet))}
+.stack-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.stack-key{display:inline-flex;align-items:center;gap:6px}
+.stack-key b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink)}
+.stack-pct{font-size:10.5px;color:var(--faint)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.dot.up{background:var(--green)}
+.dot.down{background:var(--accent)}
+.dot.flat{background:var(--line-2)}
+.dot.accent{background:var(--accent)}
+.dot.green{background:var(--green)}
+.dot.blue{background:var(--blue)}
+.dot.violet{background:var(--violet)}
+
 /* ---------- tables ---------- */
 .tbl-wrap{
   overflow-x:auto;margin:10px 0 8px;padding:2px 0;
@@ -336,6 +407,10 @@ footer a:hover{color:var(--accent)}
   h2.sec .en{display:none}
   ul.news>li{font-size:15px;padding:17px 0 19px}
   ul.news .lead{font-size:18px}
+  .chart-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .chart-figure{padding:16px 16px 14px;border-radius:13px}
+  .bar-row{grid-template-columns:76px 1fr 50px;gap:8px}
+  .bar-label{font-size:11px}
   .signal{padding:18px 18px 14px;border-radius:12px}
   .watch{padding:20px 20px 8px;border-radius:14px}
   .src{font-size:11px}
@@ -403,6 +478,8 @@ footer a:hover{color:var(--accent)}
   .focus li::before{color:#555}
   section.card{padding-top:16pt;break-inside:auto}
   ul.news>li,.signal,.watch,.notice{break-inside:avoid}
+  .chart-figure{break-inside:avoid;box-shadow:none}
+  .chart-grid{grid-template-columns:1fr 1fr}
   .watch{box-shadow:none}
   a{color:#000;border-bottom:0}
   .tbl-wrap{overflow:visible}
@@ -593,10 +670,12 @@ footer a:hover{color:var(--accent)}
           <tr><th>市场</th><th>最新</th><th>变动</th><th>备注</th></tr>
         </thead>
         <tbody>
-          <tr><td>ASX 200</td><td class="num">8,726</td><td class="num">+1.8%</td><td>近两周首次单日上涨</td></tr>
           <tr><td>标普 500</td><td class="num">7,237</td><td class="num">+4.7%</td><td>单日市值增加约 3 万亿美元</td></tr>
           <tr><td>纳斯达克综指</td><td class="num">—</td><td class="num">+6.5%</td><td>2025 年 4 月以来最大单日涨幅</td></tr>
           <tr><td>道琼斯</td><td class="num">—</td><td class="num">+3.0%</td><td>受英伟达带动</td></tr>
+          <tr><td>费城半导体</td><td class="num">—</td><td class="num">+14.0%</td><td>AI 芯片股领涨</td></tr>
+          <tr><td>英伟达</td><td class="num">$165</td><td class="num">+31.0%</td><td>仍较 10 月高点低约 32%</td></tr>
+          <tr><td>ASX 200</td><td class="num">8,726</td><td class="num">+1.8%</td><td>近两周首次单日上涨</td></tr>
           <tr><td>现货黄金</td><td class="num">$3,634</td><td class="num">+0.1%</td><td>盘中一度结束五连跌</td></tr>
           <tr><td>布伦特原油</td><td class="num">$88.70</td><td class="num">-0.7%</td><td>接近三个月低点</td></tr>
           <tr><td>比特币</td><td class="num">$60,552</td><td class="num">-1.2%</td><td>周末曾跌至约 5.5 万美元</td></tr>
@@ -605,7 +684,48 @@ footer a:hover{color:var(--accent)}
         </tbody>
       </table>
     </div>
+    <div class="chart-grid">
+      <div class="chart" data-chart="bars" data-title="美股主要指数" data-sub="11 月 23 日美股交易日" data-values="费城半导体|14.0|纳斯达克|6.5|标普 500|4.7|道琼斯|3.0" data-note="数据：ABC News 市场直播。费城半导体指数即 SOX。">
+<figure class="chart-figure" role="img" aria-label="美股主要指数，11 月 23 日美股交易日">
+  <figcaption><span class="chart-title">美股主要指数</span><span class="chart-sub">11 月 23 日美股交易日</span></figcaption>
+        <ul class="bars">
+          <li class="bar-row"><span class="bar-label">费城半导体</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:98.00%"></span></span><span class="bar-value pos">+14.0%</span></li>
+          <li class="bar-row"><span class="bar-label">纳斯达克</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:45.50%"></span></span><span class="bar-value pos">+6.5%</span></li>
+          <li class="bar-row"><span class="bar-label">标普 500</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:32.90%"></span></span><span class="bar-value pos">+4.7%</span></li>
+          <li class="bar-row"><span class="bar-label">道琼斯</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:21.00%"></span></span><span class="bar-value pos">+3.0%</span></li>
+        </ul>
+  <p class="chart-note">数据：ABC News 市场直播。费城半导体指数即 SOX。</p>
+</figure>
+</div>
+      <div class="chart" data-chart="bars" data-title="AI 龙头个股" data-sub="11 月 23 日美股交易日" data-values="英伟达|31.0|戴尔|22.0|美光|19.0|特斯拉|11.5|Anthropic|-1.4" data-note="数据：ABC News。英伟达收于约 165 美元，仍较 10 月高点低约 32%。">
+<figure class="chart-figure" role="img" aria-label="AI 龙头个股，11 月 23 日美股交易日">
+  <figcaption><span class="chart-title">AI 龙头个股</span><span class="chart-sub">11 月 23 日美股交易日</span></figcaption>
+        <ul class="bars">
+          <li class="bar-row"><span class="bar-label">英伟达</span><span class="bar-track" style="--zero:10.0%"><span class="bar-fill pos" style="left:10.00%;width:88.00%"></span></span><span class="bar-value pos">+31.0%</span></li>
+          <li class="bar-row"><span class="bar-label">戴尔</span><span class="bar-track" style="--zero:10.0%"><span class="bar-fill pos" style="left:10.00%;width:62.45%"></span></span><span class="bar-value pos">+22.0%</span></li>
+          <li class="bar-row"><span class="bar-label">美光</span><span class="bar-track" style="--zero:10.0%"><span class="bar-fill pos" style="left:10.00%;width:53.94%"></span></span><span class="bar-value pos">+19.0%</span></li>
+          <li class="bar-row"><span class="bar-label">特斯拉</span><span class="bar-track" style="--zero:10.0%"><span class="bar-fill pos" style="left:10.00%;width:32.65%"></span></span><span class="bar-value pos">+11.5%</span></li>
+          <li class="bar-row"><span class="bar-label">Anthropic</span><span class="bar-track" style="--zero:10.0%"><span class="bar-fill neg" style="left:6.03%;width:3.97%"></span></span><span class="bar-value neg">-1.4%</span></li>
+        </ul>
+  <p class="chart-note">数据：ABC News。英伟达收于约 165 美元，仍较 10 月高点低约 32%。</p>
+</figure>
+</div>
+    </div>
+    <div class="chart" data-chart="stack" data-title="标普 500 单日市值增量构成" data-sub="约 3 万亿美元" data-unit=" 万亿美元" data-values="英伟达|1.0|其余成分股|2.0" data-note="数据：ABC News。标普 500 单日市值增加约 3 万亿美元，其中英伟达约 1 万亿；其余为两者之差，属推算。">
+<figure class="chart-figure" role="img" aria-label="标普 500 单日市值增量构成，约 3 万亿美元">
+  <figcaption><span class="chart-title">标普 500 单日市值增量构成</span><span class="chart-sub">约 3 万亿美元</span></figcaption>
+        <span class="stack-track"><span class="stack-seg accent" style="width:33.33%" title="英伟达 1 万亿美元"></span><span class="stack-seg green" style="width:66.67%" title="其余成分股 2 万亿美元"></span></span>
+        <p class="stack-legend"><span class="stack-key"><i class="dot accent"></i>英伟达 <b>1 万亿美元</b><span class="stack-pct">33%</span></span><span class="stack-key"><i class="dot green"></i>其余成分股 <b>2 万亿美元</b><span class="stack-pct">67%</span></span></p>
+  <p class="chart-note">数据：ABC News。标普 500 单日市值增加约 3 万亿美元，其中英伟达约 1 万亿；其余为两者之差，属推算。</p>
+</figure>
+</div>
     <ul class="news">
+      <li>
+        <span class="lead">美股单日反弹，三大指数与 AI 链集体大涨。</span>
+        <span class="tag ok">已确认</span>
+        标普 500 涨 4.7% 至 7,237 点，纳指涨 6.5%，道指涨 3.0%，费城半导体指数涨 14%；标普 500 单日市值增加约 3 万亿美元，其中英伟达贡献约 1 万亿。VIX 从上周五的 40 降至 27 以下。不过，纳指 100 也只是收复了自 11 月 11 日以来跌幅的一半，英伟达仍较 10 月高点低约 32%——这是一次强力的情绪修复，还不是新高。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-11-24/asx-markets-business-news-live-updates-nov-24-2026/107419524" target="_blank" rel="noopener">ABC News（市场直播）</a>｜<a href="https://www.abc.net.au/news/2026-11-24/trump-influence-on-jensen-huang-nvidia/107419642" target="_blank" rel="noopener">ABC News（英伟达）</a></span>
+      </li>
       <li>
         <span class="lead">ASX 200 收涨 1.8% 至 8,726 点，科技与可选消费领涨。</span>
         <span class="tag ok">已确认</span>
