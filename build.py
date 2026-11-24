@@ -122,6 +122,7 @@ def render_chart(attrs: dict[str, str]) -> str:
     title = html.escape(attrs.get("title", "").strip())
     sub = html.escape(attrs.get("sub", "").strip())
     note = html.escape(attrs.get("note", "").strip())
+    highlight = attrs.get("highlight", "").strip()
     pairs = _chart_pairs(attrs.get("values", ""))
     if not title or not pairs:
         return ""
@@ -164,13 +165,14 @@ def render_chart(attrs: dict[str, str]) -> str:
             else:
                 left = zero
                 cls = "pos"
+            hl = " highlight" if highlight and label == highlight else ""
             rows.append(
-                f'          <li class="bar-row">'
-                f'<span class="bar-label">{html.escape(label)}</span>'
+                f'          <li class="bar-row{hl}">'
+                f'<span class="bar-label{hl}">{html.escape(label)}</span>'
                 f'<span class="bar-track" style="--zero:{zero:.1f}%">'
-                f'<span class="bar-fill {cls}" style="left:{left:.2f}%;width:{width:.2f}%"></span>'
+                f'<span class="bar-fill {cls}{hl}" style="left:{left:.2f}%;width:{width:.2f}%"></span>'
                 f"</span>"
-                f'<span class="bar-value {cls}">{_fmt_value(value, unit, decimals)}</span>'
+                f'<span class="bar-value {cls}{hl}">{_fmt_value(value, unit, decimals)}</span>'
                 f"</li>"
             )
         body = (

@@ -69,7 +69,7 @@ python3 -c "import json;print(json.load(open('feed.json'))[0]['issue'])"  # 最�
 经济板块**以美股为主**，ASX 只作参照。建议放 3 个图表，至少 1 个：
 
 1. **美股主要指数**（`bars`）：标普 500、纳斯达克、道琼斯、费城半导体。
-2. **科技七巨头单日涨跌**（`bars`）：英伟达、特斯拉、Meta、Alphabet、亚马逊、苹果、微软，按涨跌幅从高到低排序。
+2. **七巨头 + IBM 单日涨跌**（`bars`）：英伟达、特斯拉、Meta、Alphabet、亚马逊、苹果、微软，再加上 IBM，按涨跌幅从高到低排序。
 3. **标普 500 单日市值增量构成**（`stack`），或用上涨/下跌家数做市场宽度。
 
 直接写 `div`，`build.py` 会渲染成图表：
@@ -80,10 +80,11 @@ python3 -c "import json;print(json.load(open('feed.json'))[0]['issue'])"  # 最�
      data-values="费城半导体|14.0|纳斯达克|6.5|标普 500|4.7|道琼斯|3.0"
      data-note="数据：ABC News 市场直播。"></div>
 
-<div class="chart" data-chart="bars" data-title="科技七巨头单日涨跌"
-     data-sub="11 月 23 日美股交易日"
-     data-values="英伟达|31.48|特斯拉|11.46|Meta|6.55|Alphabet|6.13|亚马逊|3.47|苹果|1.90|微软|1.65"
-     data-note="数据：CNBC。按当日收盘涨跌幅排序。"></div>
+<div class="chart" data-chart="bars" data-title="七巨头 + IBM 单日涨跌"
+     data-sub="11 月 23 日美股交易日 · 按涨跌幅排序"
+     data-values="英伟达|31.48|特斯拉|11.46|Meta|6.55|Alphabet|6.13|IBM|3.81|亚马逊|3.47|苹果|1.90|微软|1.65"
+     data-decimals="2" data-highlight="IBM"
+     data-note="数据：CNBC（七巨头）、MarketWatch（IBM）。"></div>
 
 <div class="chart" data-chart="stack" data-title="标普 500 单日市值增量构成"
      data-sub="约 3 万亿美元" data-unit=" 万亿美元"
@@ -96,6 +97,7 @@ python3 -c "import json;print(json.load(open('feed.json'))[0]['issue'])"  # 最�
 - `data-values` 用 `|` 分隔，必须是 `名称|数字` 成对出现；不要写 `%` 号。
 - 两个 `bars` 图表放进 `<div class="chart-grid">` 内并排；`stack` 图表放在网格外，占满整行。
 - `data-chart="stack"` 时，标签含「涨/上升」自动绿色、含「跌/下降」自动红色，其余灰色。
+- **IBM 是固定项**（用户长期持有）：按当天真实涨跌幅参与排序，并用 `data-highlight="IBM"` 高亮；标题必须写「七巨头 + IBM」，不要把 IBM 说成七巨头成员。
 - 图表数字必须与正文、市场表完全一致，不能为了好看单独编造数据。
 - **市场表也把美股指数放在最前**（标普、纳指、道指、费半、英伟达），ASX 200 放在其后。
 - 当天没有可靠数据时，可以删掉图表，但市场表仍需保留。

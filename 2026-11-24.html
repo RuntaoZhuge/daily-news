@@ -289,6 +289,9 @@ ul.news>li::after{content:"";display:block;clear:both}
 }
 .bar-value.pos{color:var(--green)}
 .bar-value.neg{color:var(--accent)}
+.bar-row.highlight .bar-label{color:var(--ink);font-weight:650}
+.bar-fill.highlight{background:linear-gradient(90deg,#e0c07a,var(--gold))}
+.bar-value.highlight{color:var(--gold)}
 .chart-note{
   margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);
   font-family:var(--sans);font-size:10.5px;line-height:1.6;color:var(--faint);
@@ -675,6 +678,7 @@ footer a:hover{color:var(--accent)}
           <tr><td>道琼斯</td><td class="num">—</td><td class="num">+3.0%</td><td>受英伟达带动</td></tr>
           <tr><td>费城半导体</td><td class="num">—</td><td class="num">+14.0%</td><td>AI 芯片股领涨</td></tr>
           <tr><td>英伟达</td><td class="num">$165</td><td class="num">+31.0%</td><td>仍较 10 月高点低约 32%</td></tr>
+          <tr><td>IBM</td><td class="num">$233.00</td><td class="num">+3.81%</td><td>收盘价；软件与服务业务</td></tr>
           <tr><td>ASX 200</td><td class="num">8,726</td><td class="num">+1.8%</td><td>近两周首次单日上涨</td></tr>
           <tr><td>现货黄金</td><td class="num">$3,634</td><td class="num">+0.1%</td><td>盘中一度结束五连跌</td></tr>
           <tr><td>布伦特原油</td><td class="num">$88.70</td><td class="num">-0.7%</td><td>接近三个月低点</td></tr>
@@ -684,19 +688,20 @@ footer a:hover{color:var(--accent)}
         </tbody>
       </table>
     </div>
-    <div class="chart" data-chart="bars" data-title="科技七巨头单日涨跌" data-sub="11 月 23 日美股交易日 · 按涨跌幅排序" data-values="英伟达|31.48|特斯拉|11.46|Meta|6.55|Alphabet|6.13|亚马逊|3.47|苹果|1.90|微软|1.65" data-note="数据：CNBC。七只全部收涨；英伟达市值单日增加约 9,500 亿美元。">
-<figure class="chart-figure" role="img" aria-label="科技七巨头单日涨跌，11 月 23 日美股交易日 · 按涨跌幅排序">
-  <figcaption><span class="chart-title">科技七巨头单日涨跌</span><span class="chart-sub">11 月 23 日美股交易日 · 按涨跌幅排序</span></figcaption>
+    <div class="chart" data-chart="bars" data-title="七巨头 + IBM 单日涨跌" data-sub="11 月 23 日美股交易日 · 按涨跌幅排序" data-values="英伟达|31.48|特斯拉|11.46|Meta|6.55|Alphabet|6.13|IBM|3.81|亚马逊|3.47|苹果|1.90|微软|1.65" data-decimals="2" data-highlight="IBM" data-note="数据：CNBC（七巨头）、MarketWatch（IBM）。IBM 收于 233.00 美元；八只全部收涨。">
+<figure class="chart-figure" role="img" aria-label="七巨头 + IBM 单日涨跌，11 月 23 日美股交易日 · 按涨跌幅排序">
+  <figcaption><span class="chart-title">七巨头 + IBM 单日涨跌</span><span class="chart-sub">11 月 23 日美股交易日 · 按涨跌幅排序</span></figcaption>
         <ul class="bars">
-          <li class="bar-row"><span class="bar-label">英伟达</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:98.00%"></span></span><span class="bar-value pos">+31.5%</span></li>
-          <li class="bar-row"><span class="bar-label">特斯拉</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:35.68%"></span></span><span class="bar-value pos">+11.5%</span></li>
-          <li class="bar-row"><span class="bar-label">Meta</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:20.39%"></span></span><span class="bar-value pos">+6.5%</span></li>
-          <li class="bar-row"><span class="bar-label">Alphabet</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:19.08%"></span></span><span class="bar-value pos">+6.1%</span></li>
-          <li class="bar-row"><span class="bar-label">亚马逊</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:10.80%"></span></span><span class="bar-value pos">+3.5%</span></li>
-          <li class="bar-row"><span class="bar-label">苹果</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:5.91%"></span></span><span class="bar-value pos">+1.9%</span></li>
-          <li class="bar-row"><span class="bar-label">微软</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:5.14%"></span></span><span class="bar-value pos">+1.6%</span></li>
+          <li class="bar-row"><span class="bar-label">英伟达</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:98.00%"></span></span><span class="bar-value pos">+31.48%</span></li>
+          <li class="bar-row"><span class="bar-label">特斯拉</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:35.68%"></span></span><span class="bar-value pos">+11.46%</span></li>
+          <li class="bar-row"><span class="bar-label">Meta</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:20.39%"></span></span><span class="bar-value pos">+6.55%</span></li>
+          <li class="bar-row"><span class="bar-label">Alphabet</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:19.08%"></span></span><span class="bar-value pos">+6.13%</span></li>
+          <li class="bar-row highlight"><span class="bar-label highlight">IBM</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos highlight" style="left:0.00%;width:11.86%"></span></span><span class="bar-value pos highlight">+3.81%</span></li>
+          <li class="bar-row"><span class="bar-label">亚马逊</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:10.80%"></span></span><span class="bar-value pos">+3.47%</span></li>
+          <li class="bar-row"><span class="bar-label">苹果</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:5.91%"></span></span><span class="bar-value pos">+1.90%</span></li>
+          <li class="bar-row"><span class="bar-label">微软</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:5.14%"></span></span><span class="bar-value pos">+1.65%</span></li>
         </ul>
-  <p class="chart-note">数据：CNBC。七只全部收涨；英伟达市值单日增加约 9,500 亿美元。</p>
+  <p class="chart-note">数据：CNBC（七巨头）、MarketWatch（IBM）。IBM 收于 233.00 美元；八只全部收涨。</p>
 </figure>
 </div>
     <div class="chart-grid">
@@ -725,8 +730,8 @@ footer a:hover{color:var(--accent)}
       <li>
         <span class="lead">美股单日反弹，三大指数与 AI 链集体大涨。</span>
         <span class="tag ok">已确认</span>
-        标普 500 涨 4.7% 至 7,237 点，纳指涨 6.5%，道指涨 3.0%，费城半导体指数涨 14%；标普 500 单日市值增加约 3 万亿美元，其中英伟达贡献约 9,500 亿。七巨头全部收涨，合计市值增加约 1.65 万亿美元。VIX 从上周五的 40 降至 27 以下。不过，纳指 100 也只是收复了自 11 月 11 日以来跌幅的一半，英伟达仍较 10 月高点低约 32%——这是一次强力的情绪修复，还不是新高。
-        <span class="src">来源：<a href="https://www.cnbc.com/2026/11/23/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC</a>｜<a href="https://www.abc.net.au/news/2026-11-24/asx-markets-business-news-live-updates-nov-24-2026/107419524" target="_blank" rel="noopener">ABC News（市场直播）</a></span>
+        标普 500 涨 4.7% 至 7,237 点，纳指涨 6.5%，道指涨 3.0%，费城半导体指数涨 14%；标普 500 单日市值增加约 3 万亿美元，其中英伟达贡献约 9,500 亿。七巨头全部收涨，合计市值增加约 1.65 万亿美元。IBM 收涨 3.81% 至 233.00 美元。VIX 从上周五的 40 降至 27 以下。不过，纳指 100 也只是收复了自 11 月 11 日以来跌幅的一半，英伟达仍较 10 月高点低约 32%——这是一次强力的情绪修复，还不是新高。
+        <span class="src">来源：<a href="https://www.cnbc.com/2026/11/23/stock-market-today-live-updates.html" target="_blank" rel="noopener">CNBC</a>｜<a href="https://www.marketwatch.com/investing/stock/ibm" target="_blank" rel="noopener">MarketWatch（IBM）</a>｜<a href="https://www.abc.net.au/news/2026-11-24/asx-markets-business-news-live-updates-nov-24-2026/107419524" target="_blank" rel="noopener">ABC News（市场直播）</a></span>
       </li>
       <li>
         <span class="lead">ASX 200 收涨 1.8% 至 8,726 点，科技与可选消费领涨。</span>
