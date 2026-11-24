@@ -3,7 +3,8 @@
 
 Usage:  python3 build.py
 Each issue is a self-contained HTML file named YYYY-MM-DD.html in this folder.
-No third-party dependencies.
+The shared issue stylesheet lives in assets/issue.css and is inlined into every
+issue, so one edit restyles the whole archive. No third-party dependencies.
 """
 
 import html
@@ -14,12 +15,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 ISSUE_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\.html$")
+STYLE_RE = re.compile(r"<style>.*?</style>", re.S)
+BODY_RE = re.compile(r"<body>(.*?)</body>", re.S)
 
 WEEKDAYS = ["周一", "周二", "周三", "周四", "周五", "周六", "周日"]
-MONTHS_EN = {
-    1: "JAN", 2: "FEB", 3: "MAR", 4: "APR", 5: "MAY", 6: "JUN",
-    7: "JUL", 8: "AUG", 9: "SEP", 10: "OCT", 11: "NOV", 12: "DEC",
-}
+
+FAVICON = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+    "%3Crect width='64' height='64' rx='14' fill='%2317140f'/%3E"
+    "%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' "
+    "fill='%23faf7f1' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E"
+)
 
 
 def strip_tags(s: str) -> str:
@@ -46,6 +53,10 @@ def read_issue(path: Path) -> dict:
     if block:
         focus = [strip_tags(x) for x in re.findall(r"<li>(.*?)</li>", block.group(1), re.S)]
 
+    body = BODY_RE.search(text)
+    body_text = strip_tags(body.group(1)) if body else strip_tags(text)
+    minutes = max(1, round(len(body_text) / 450))
+
     return {
         "date": d.isoformat(),
         "issue": meta("issue"),
@@ -53,6 +64,8 @@ def read_issue(path: Path) -> dict:
         "title": title,
         "focus": focus,
         "file": path.name,
+        "minutes": minutes,
+        "weekday": WEEKDAYS[d.weekday()],
     }
 
 
@@ -65,6 +78,23 @@ def load_issues() -> list[dict]:
     return issues
 
 
+def sync_issue_styles() -> int:
+    """Inline assets/issue.css into every issue file. Returns files changed."""
+    css = (ROOT / "assets" / "issue.css").read_text(encoding="utf-8").strip()
+    changed = 0
+    for p in sorted(ROOT.iterdir()):
+        if not (p.is_file() and ISSUE_RE.match(p.name)):
+            continue
+        text = p.read_text(encoding="utf-8")
+        if not STYLE_RE.search(text):
+            continue
+        new = STYLE_RE.sub(lambda _: "<style>\n%s\n</style>" % css, text, count=1)
+        if new != text:
+            p.write_text(new, encoding="utf-8")
+            changed += 1
+    return changed
+
+
 def human_date(iso: str) -> str:
     d = date.fromisoformat(iso)
     return f"{d.year} 年 {d.month} 月 {d.day} 日 · {WEEKDAYS[d.weekday()]}"
@@ -74,6 +104,10 @@ def esc(s: str) -> str:
     return html.escape(s, quote=True)
 
 
+def truncate(s: str, n: int) -> str:
+    return esc(s[:n]) + ("…" if len(s) > n else "")
+
+
 HEAD = """<!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
@@ -81,6 +115,8 @@ HEAD = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta name="theme-color" content="{theme}">
+<link rel="icon" href="{favicon}">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -95,8 +131,10 @@ def render_index(issues: list[dict]) -> str:
         first = it["focus"][0] if it["focus"] else it["summary"]
         cards.append(
             f"""      <a class="card" href="./{esc(it['file'])}">
-        <div class="card-date">{it['date']}<span class="card-issue">第 {esc(it['issue'])} 期</span></div>
-        <div class="card-lead">{esc(first[:58])}{'…' if len(first) > 58 else ''}</div>
+        <span class="card-no">No.{esc(it['issue'])}</span>
+        <div class="card-date">{it['date']}<span class="wd">{it['weekday']}</span></div>
+        <div class="card-lead">{truncate(first, 66)}</div>
+        <div class="card-meta"><span>约 {it['minutes']} 分钟</span><span class="arrow">→</span></div>
       </a>"""
         )
 
@@ -104,34 +142,44 @@ def render_index(issues: list[dict]) -> str:
 
     if cards:
         recent_block = (
-            '  <h2 class="sec-h">往期</h2>\n  <div class="grid">\n'
+            '  <h2 class="sec-h"><span>往期</span>'
+            f'<a class="sec-more" href="./archive.html">全部 {len(issues)} 期 →</a></h2>\n'
+            '  <div class="grid">\n'
             + "\n".join(cards)
             + '\n  </div>\n'
-            + f'  <p class="more"><a href="./archive.html">查看全部 {len(issues)} 期 →</a></p>\n'
         )
     else:
         recent_block = ""
 
     body = f"""  <section class="masthead">
     <div class="kicker">Daily Briefing · Melbourne</div>
-    <h1>世界、中国、澳洲与墨尔本<br>每日简报</h1>
-    <p class="sub">世界主要事件 · 中国政治 · 澳洲新闻 · 墨尔本新闻 · 科技与 AI · 世界经济</p>
-    <p class="meta">每天 07:30（墨尔本时间）自动更新 · 共 <b>{len(issues)}</b> 期 · <a href="./archive.html">归档</a> · <a href="https://github.com/RuntaoZhuge/daily-news" target="_blank" rel="noopener">GitHub</a></p>
+    <h1>世界、中国、澳洲与墨尔本<br><em>每日简报</em></h1>
+    <p class="sub"><span>世界主要事件</span> · <span>中国政治</span> · <span>澳洲新闻</span> · <span>墨尔本新闻</span> · <span>科技与 AI</span> · <span>世界经济</span></p>
+    <div class="statline">
+      <div class="stat"><b>{len(issues)}</b><span>期已发布</span></div>
+      <div class="stat"><b>07:30</b><span>每日更新 · 墨尔本时间</span></div>
+      <div class="stat"><a href="./archive.html">全部归档 →</a></div>
+    </div>
   </section>
 
   <a class="latest" href="./{esc(latest['file'])}">
-    <div class="latest-tag">最新一期</div>
-    <div class="latest-date">{human_date(latest['date'])}<span class="latest-issue">第 {esc(latest['issue'])} 期</span></div>
+    <div class="latest-head">
+      <span class="latest-tag">最新一期</span>
+      <span class="latest-issue">第 {esc(latest['issue'])} 期 · 约 {latest['minutes']} 分钟</span>
+    </div>
+    <div class="latest-date">{human_date(latest['date'])}</div>
     <ol class="latest-focus">
 {focus_html}
     </ol>
-    <div class="latest-cta">阅读全文 →</div>
+    <div class="latest-foot"><span>阅读全文</span><span class="arrow">→</span></div>
   </a>
 
 {recent_block}"""
     return HEAD.format(
         title="每日简报 · 世界、中国、澳洲与墨尔本",
         desc="每天 07:30 更新的中文新闻简报：世界主要事件、中国政治、澳洲与墨尔本本地新闻、科技与 AI、世界经济。",
+        theme="#faf7f1",
+        favicon=FAVICON,
     ) + body + FOOT
 
 
@@ -143,24 +191,38 @@ def render_archive(issues: list[dict]) -> str:
     out = []
     for ym in sorted(groups, reverse=True):
         y, m = ym.split("-")
-        out.append(f'  <h2 class="sec-h">{y} 年 {int(m)} 月</h2>\n  <ul class="list">')
+        out.append(
+            f'  <section class="month">\n'
+            f'  <h2 class="month-h">{y} 年 {int(m)} 月'
+            f'<span>{len(groups[ym])} 期</span></h2>\n'
+            f'  <ul class="list">'
+        )
         for it in groups[ym]:
             first = it["focus"][0] if it["focus"] else it["summary"]
             out.append(
                 f'    <li><a href="./{esc(it["file"])}">'
-                f'<span class="d">{it["date"]}</span>'
-                f'<span class="t">{esc(first[:70])}{"…" if len(first) > 70 else ""}</span></a></li>'
+                f'<span class="d"><b>{it["date"][8:]}</b><span>{it["weekday"]}</span></span>'
+                f'<span class="t">{truncate(first, 88)}</span>'
+                f'<span class="arrow">→</span></a></li>'
             )
-        out.append("  </ul>")
+        out.append("  </ul>\n  </section>")
 
-    body = f"""  <section class="masthead">
+    body = f"""  <section class="masthead compact">
     <div class="kicker">Archive</div>
     <h1>简报归档</h1>
-    <p class="meta">共 <b>{len(issues)}</b> 期 · <a href="./index.html">← 返回首页</a></p>
+    <p class="sub">共 <b>{len(issues)}</b> 期 · 每天 07:30（墨尔本时间）更新，按日期倒序排列。</p>
+    <div class="statline">
+      <div class="stat"><a href="./index.html">← 返回首页</a></div>
+    </div>
   </section>
 {chr(10).join(out)}
 """
-    return HEAD.format(title="简报归档 · 每日简报", desc="全部往期简报归档。") + body + FOOT
+    return HEAD.format(
+        title="简报归档 · 每日简报",
+        desc="全部往期简报归档。",
+        theme="#faf7f1",
+        favicon=FAVICON,
+    ) + body + FOOT
 
 
 FOOT = """  <footer>
@@ -174,6 +236,7 @@ FOOT = """  <footer>
 
 
 def main() -> None:
+    restyled = sync_issue_styles()
     issues = load_issues()
     if not issues:
         raise SystemExit("no issues found: expected YYYY-MM-DD.html files")
@@ -189,6 +252,7 @@ def main() -> None:
                     "title": i["title"],
                     "summary": i["summary"],
                     "focus": i["focus"],
+                    "minutes": i["minutes"],
                     "url": i["file"],
                 }
                 for i in issues
@@ -199,7 +263,10 @@ def main() -> None:
         + "\n",
         encoding="utf-8",
     )
-    print(f"built index.html, archive.html, feed.json from {len(issues)} issue(s)")
+    print(
+        f"built index.html, archive.html, feed.json from {len(issues)} issue(s); "
+        f"restyled {restyled} issue file(s)"
+    )
 
 
 if __name__ == "__main__":

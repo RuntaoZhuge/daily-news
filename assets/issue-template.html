@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日简报 · {{DATE_CN}}</title>
+<meta name="dn:date" content="{{DATE}}">
+<meta name="dn:issue" content="{{ISSUE}}">
+<meta name="dn:summary" content="{{SUMMARY}}">
+<style>
+/* placeholder: build.py 会把 assets/issue.css 注入这里，请勿手改 */
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="./index.html">← 全部简报</a><span class="sep">·</span><a href="./archive.html">归档</a><span class="sep">·</span><a href="https://github.com/RuntaoZhuge/daily-news" target="_blank" rel="noopener">GitHub</a></nav>
+
+  <header class="top">
+    <div class="kicker">Daily Briefing · Melbourne</div>
+    <h1>世界、中国、澳洲与墨尔本：每日简报</h1>
+    <div class="meta">
+      <span>{{DATE_LONG}} · {{WEEKDAY}}</span>
+      <span>第 {{ISSUE}} 期</span>
+      <span>生成于 {{TIME}} AEDT</span>
+      <span>覆盖 {{COVERAGE}}</span>
+    </div>
+  </header>
+
+  <div class="focus">
+    <h2>今日焦点</h2>
+    <ol>
+      <li><b>{{FOCUS_1_TITLE}}</b>：{{FOCUS_1_BODY}}</li>
+      <li><b>{{FOCUS_2_TITLE}}</b>：{{FOCUS_2_BODY}}</li>
+      <li><b>{{FOCUS_3_TITLE}}</b>：{{FOCUS_3_BODY}}</li>
+    </ol>
+  </div>
+
+  <!-- 1 世界 -->
+  <section class="card s1">
+    <h2 class="sec"><span class="num">01</span>世界主要事件<span class="en">WORLD</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">{{WORLD_LEAD}}</span>
+        <span class="tag ok">已确认</span>
+        {{WORLD_BODY}}
+        <span class="src">来源：<a href="{{WORLD_URL}}" target="_blank" rel="noopener">{{WORLD_SOURCE}}</a></span>
+      </li>
+      <!-- 复制上面的 <li> 增加条目，建议 3—4 条 -->
+    </ul>
+  </section>
+
+  <!-- 2 中国 -->
+  <section class="card s2">
+    <h2 class="sec"><span class="num">02</span>中国政治<span class="en">CHINA</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">{{CHINA_LEAD}}</span>
+        <span class="tag ok">已确认</span>
+        {{CHINA_BODY}}
+        <span class="src">来源：<a href="{{CHINA_URL}}" target="_blank" rel="noopener">{{CHINA_SOURCE}}</a></span>
+      </li>
+    </ul>
+    <div class="signal">
+      <h3>政策信号解读</h3>
+      <div class="sig-item"><span class="k">1. {{SIGNAL_1_KEY}}</span>{{SIGNAL_1_TEXT}}</div>
+      <div class="sig-item"><span class="k">2. {{SIGNAL_2_KEY}}</span>{{SIGNAL_2_TEXT}}</div>
+      <div class="sig-item"><span class="k">3. {{SIGNAL_3_KEY}}</span>{{SIGNAL_3_TEXT}}</div>
+      <p class="note">以上为基于公开信息的分析判断，不代表官方立场。</p>
+    </div>
+  </section>
+
+  <!-- 3 澳洲 -->
+  <section class="card s3">
+    <h2 class="sec"><span class="num">03</span>澳洲新闻<span class="en">AUSTRALIA</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">{{AUSTRALIA_LEAD}}</span>
+        <span class="tag ok">已确认</span>
+        {{AUSTRALIA_BODY}}
+        <span class="src">来源：<a href="{{AUSTRALIA_URL}}" target="_blank" rel="noopener">{{AUSTRALIA_SOURCE}}</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4 墨尔本 -->
+  <section class="card s4">
+    <h2 class="sec"><span class="num">04</span>墨尔本新闻<span class="en">MELBOURNE</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">{{MELBOURNE_LEAD}}</span>
+        <span class="tag ok">已确认</span>
+        {{MELBOURNE_BODY}}
+        <span class="src">来源：<a href="{{MELBOURNE_URL}}" target="_blank" rel="noopener">{{MELBOURNE_SOURCE}}</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 5 科技 -->
+  <section class="card s5">
+    <h2 class="sec"><span class="num">05</span>科技与 AI<span class="en">TECH &amp; AI</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">{{TECH_LEAD}}</span>
+        <span class="tag ok">已确认</span>
+        {{TECH_BODY}}
+        <span class="src">来源：<a href="{{TECH_URL}}" target="_blank" rel="noopener">{{TECH_SOURCE}}</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 6 经济 -->
+  <section class="card s6">
+    <h2 class="sec"><span class="num">06</span>世界经济<span class="en">ECONOMY</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>市场</th><th>最新</th><th>变动</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>{{MARKET_1}}</td><td class="num">{{MARKET_1_VALUE}}</td><td class="num">{{MARKET_1_CHANGE}}</td><td>{{MARKET_1_NOTE}}</td></tr>
+          <tr><td>{{MARKET_2}}</td><td class="num">{{MARKET_2_VALUE}}</td><td class="num">{{MARKET_2_CHANGE}}</td><td>{{MARKET_2_NOTE}}</td></tr>
+          <tr><td>{{MARKET_3}}</td><td class="num">{{MARKET_3_VALUE}}</td><td class="num">{{MARKET_3_CHANGE}}</td><td>{{MARKET_3_NOTE}}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="news">
+      <li>
+        <span class="lead">{{ECONOMY_LEAD}}</span>
+        <span class="tag ok">已确认</span>
+        {{ECONOMY_BODY}}
+        <span class="src">来源：<a href="{{ECONOMY_URL}}" target="_blank" rel="noopener">{{ECONOMY_SOURCE}}</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="watch">
+    <h2>今日关注</h2>
+    <ul>
+      <li><b>{{WATCH_1}}</b></li>
+      <li><b>{{WATCH_2}}</b></li>
+      <li><b>{{WATCH_3}}</b></li>
+      <li><b>{{WATCH_4}}</b></li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>每天 07:30（澳大利亚墨尔本时间）自动生成，内容基于公开报道整理，链接指向原始来源。</p>
+    <p>标注「待确认」的信息尚未获官方确认。仅供信息参考，不构成投资建议。 · <a href="https://github.com/RuntaoZhuge/daily-news">源文件与构建脚本</a></p>
+  </footer>
+</div>
+</body>
+</html>
