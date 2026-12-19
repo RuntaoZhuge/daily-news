@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日简报 · 2026 年 12 月 20 日</title>
+<meta name="dn:date" content="2026-12-20">
+<meta name="dn:issue" content="39">
+<meta name="dn:summary" content="世界AI合作组织在上海实体化运行并任命首任秘书长；墨尔本周二预报40℃且节前垃圾清运将罢工；霍尔木兹海峡四艘油轮爆炸起火；美股三大指数三连涨。">
+<style>
+/* ==========================================================================
+   Daily Briefing — issue stylesheet (single source of truth)
+   Injected into every YYYY-MM-DD.html by build.py.
+   Style: modern editorial / magazine. Warm paper, serif display, quiet rules.
+   ========================================================================== */
+
+:root{
+  --paper:#faf7f1;
+  --paper-2:#f3ece1;
+  --card:#fffdf9;
+  --ink:#17140f;
+  --ink-soft:#3b342c;
+  --muted:#6c6256;
+  --faint:#9a8f80;
+  --line:#e9e0d2;
+  --line-2:#d8ccb9;
+
+  --accent:#a63d2e;
+  --accent-2:#c97550;
+  --accent-soft:#f5e5de;
+
+  --blue:#2f4f68;   --blue-soft:#e8eef3;
+  --brick:#a63d2e;  --brick-soft:#f5e5de;
+  --green:#3d5c4e;  --green-soft:#e7efe9;
+  --gold:#8c6a2c;   --gold-soft:#f5eddc;
+  --violet:#59486f; --violet-soft:#eee9f4;
+
+  --serif:"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","SimSun",Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+
+  --shadow:0 1px 2px rgba(60,45,30,.05),0 18px 50px -34px rgba(60,45,30,.45);
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  padding:0 22px 76px;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.82;
+  letter-spacing:.012em;
+  background:
+    radial-gradient(1100px 520px at 50% -260px,#fff6e7 0%,rgba(255,246,231,0) 62%),
+    linear-gradient(180deg,var(--paper) 0%,var(--paper) 72%,var(--paper-2) 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(166,61,46,.16)}
+
+/* reading progress (Chromium scroll-driven; harmless elsewhere) */
+body::before{
+  content:"";position:fixed;inset:0 0 auto;height:3px;z-index:90;
+  background:linear-gradient(90deg,var(--accent),#d99a74);
+  transform:scaleX(0);transform-origin:0 50%;
+  animation:dn-progress linear;animation-timeline:scroll(root block);
+}
+@keyframes dn-progress{to{transform:scaleX(1)}}
+
+.wrap{max-width:782px;margin:0 auto}
+
+a{
+  color:var(--blue);text-decoration:none;
+  border-bottom:1px solid rgba(47,79,104,.26);
+  transition:color .16s ease,border-color .16s ease;
+}
+a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+b{font-weight:650}
+em{font-style:normal;color:var(--accent)}
+
+/* ---------- top nav ---------- */
+.topnav{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  padding:20px 0 0;margin:0 0 34px;
+  font-family:var(--sans);font-size:12px;letter-spacing:.05em;color:var(--faint);
+}
+.topnav a{color:var(--muted);border-bottom:0}
+.topnav a:hover{color:var(--accent)}
+.topnav .sep{color:var(--line-2)}
+
+/* ---------- masthead ---------- */
+header.top{
+  position:relative;padding:0 0 30px;margin:0 0 40px;
+  border-bottom:1px solid var(--line-2);
+}
+header.top::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:76px;height:3px;
+  background:var(--accent);border-radius:2px;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:10.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--accent);margin:0 0 16px;
+}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(28px,4.2vw,40px);line-height:1.24;letter-spacing:-.018em;
+  margin:0 0 20px;color:var(--ink);text-wrap:balance;
+}
+.meta{
+  display:flex;flex-wrap:wrap;align-items:center;
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.06em;
+  color:var(--faint);
+}
+.meta span{white-space:nowrap;display:inline-flex;align-items:center}
+.meta span + span::before{
+  content:"";width:3px;height:3px;border-radius:50%;
+  background:var(--line-2);margin:0 13px;
+}
+
+/* ---------- today's focus ---------- */
+.focus{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(420px 300px at 92% -20%,rgba(201,117,80,.28),transparent 70%),
+    linear-gradient(152deg,#262019 0%,#191510 58%,#14110d 100%);
+  color:#efe7da;border:1px solid rgba(255,255,255,.07);border-radius:20px;
+  padding:32px 36px 28px;margin:0 0 46px;
+  box-shadow:0 34px 70px -44px rgba(23,20,15,.95),inset 0 1px 0 rgba(255,255,255,.07);
+}
+.focus h2{
+  display:flex;align-items:center;gap:14px;
+  font-family:var(--sans);font-size:10.5px;font-weight:600;
+  letter-spacing:.28em;text-transform:uppercase;color:#d99a74;
+  margin:0 0 22px;
+}
+.focus h2::after{
+  content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(217,154,116,.42),rgba(217,154,116,0));
+}
+.focus ol{list-style:none;counter-reset:dn-focus;margin:0;padding:0;display:grid;gap:19px}
+.focus li{
+  counter-increment:dn-focus;position:relative;padding-left:50px;
+  font-size:15.5px;line-height:1.84;color:#cfc4b2;
+}
+.focus li::before{
+  content:counter(dn-focus,decimal-leading-zero);
+  position:absolute;left:0;top:-3px;
+  font-family:var(--serif);font-size:21px;line-height:1.3;
+  color:#c97550;font-variant-numeric:tabular-nums;
+}
+.focus li b{color:#fff;font-weight:650}
+.focus li a{color:#e8b892;border-bottom-color:rgba(232,184,146,.35)}
+
+/* ---------- sections ---------- */
+section.card{
+  --sec:var(--ink);
+  background:transparent;border:0;border-top:1px solid var(--line);
+  border-radius:0;box-shadow:none;
+  padding:40px 0 6px;margin:0;
+}
+section.card.s1{--sec:var(--blue);--sec-soft:var(--blue-soft)}
+section.card.s2{--sec:var(--brick);--sec-soft:var(--brick-soft)}
+section.card.s3{--sec:var(--green);--sec-soft:var(--green-soft)}
+section.card.s4{--sec:var(--gold);--sec-soft:var(--gold-soft)}
+section.card.s5{--sec:var(--violet);--sec-soft:var(--violet-soft)}
+section.card.s6{--sec:var(--ink);--sec-soft:#eeeae3}
+
+h2.sec{
+  display:flex;align-items:center;gap:15px;
+  font-family:var(--serif);font-size:clamp(22px,3vw,28px);font-weight:600;
+  line-height:1.3;letter-spacing:-.012em;color:var(--ink);
+  margin:0 0 20px;
+}
+h2.sec .num{
+  position:static;top:0;flex:0 0 auto;
+  width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;padding:0;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--sec);background:var(--sec-soft);
+  border:1px solid color-mix(in srgb,var(--sec) 16%,transparent);
+}
+h2.sec .en{
+  margin-left:auto;font-family:var(--sans);font-size:10px;font-weight:600;
+  letter-spacing:.24em;color:var(--faint);
+}
+
+/* ---------- news list ---------- */
+ul.news{list-style:none;margin:0;padding:0}
+ul.news>li{
+  padding:19px 0 21px;margin:0;
+  border-bottom:1px solid var(--line);
+  font-size:15.5px;line-height:1.85;color:var(--ink-soft);
+}
+ul.news>li:first-child{padding-top:2px}
+ul.news>li:last-child{border-bottom:0;padding-bottom:4px}
+ul.news .lead{
+  display:block;margin:2px 0 8px;
+  font-family:var(--serif);font-size:19.5px;line-height:1.58;
+  font-weight:650;color:var(--ink);letter-spacing:-.004em;
+}
+ul.news>li::after{content:"";display:block;clear:both}
+.src{
+  display:block;margin-top:8px;
+  font-family:var(--sans);font-size:11.5px;line-height:1.65;
+  color:var(--faint);letter-spacing:.02em;
+}
+.src a{color:var(--muted);border-bottom:1px dotted var(--line-2)}
+.src a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+.tag{
+  float:left;display:inline-block;margin:3px 8px 0 0;
+  padding:1.5px 7px;border-radius:999px;
+  font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.05em;
+  border:1px solid;white-space:nowrap;
+}
+.tag.ok{color:var(--green);border-color:rgba(61,92,78,.24);background:rgba(61,92,78,.07)}
+.tag.rumor{color:var(--gold);border-color:rgba(140,106,44,.26);background:rgba(140,106,44,.08)}
+.tag.tbd{color:var(--faint);border-color:var(--line-2);background:rgba(154,143,128,.07)}
+
+/* ---------- policy signal ---------- */
+.signal{
+  position:relative;margin:22px 0 6px;padding:20px 24px 16px;
+  background:linear-gradient(180deg,#fdf8f2,#fbf2e9);
+  border:1px solid #ecdccb;border-radius:14px;
+}
+.signal::before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;
+  background:var(--accent);border-radius:3px;
+}
+.signal h3{
+  font-family:var(--sans);font-size:10.5px;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  margin:0 0 12px;
+}
+.signal p{margin:0 0 10px;font-size:14.5px;line-height:1.8;color:var(--ink-soft)}
+.signal p:last-of-type{margin-bottom:10px}
+.signal .note{
+  font-size:11.5px;color:var(--faint);line-height:1.65;
+  border-top:1px dashed #e3d2bf;padding-top:10px;margin:0;
+}
+.sig-item{margin:0 0 11px}
+.sig-item:last-child{margin-bottom:0}
+.sig-item .k{color:var(--ink);font-weight:650}
+
+/* ---------- charts ---------- */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 20px}
+.chart{min-width:0}
+.chart-figure{
+  margin:0;height:100%;
+  background:linear-gradient(180deg,var(--card),var(--paper));
+  border:1px solid var(--line);border-radius:15px;
+  padding:18px 20px 16px;
+  box-shadow:0 1px 2px rgba(60,45,30,.04);
+}
+.chart-figure figcaption{display:flex;flex-direction:column;gap:3px;margin:0 0 16px}
+.chart-title{
+  font-family:var(--serif);font-size:16px;font-weight:600;
+  line-height:1.35;letter-spacing:-.006em;color:var(--ink);
+}
+.chart-sub{
+  font-family:var(--sans);font-size:10px;font-weight:500;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--faint);
+}
+.bars{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.bar-row{display:grid;grid-template-columns:86px 1fr 54px;gap:10px;align-items:center}
+.bar-label{
+  font-family:var(--sans);font-size:11.5px;line-height:1.2;color:var(--muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bar-track{
+  position:relative;height:8px;border-radius:999px;
+  background:rgba(154,143,128,.14);
+}
+.bar-track::before{
+  content:"";position:absolute;top:-3px;bottom:-3px;left:var(--zero,0%);
+  width:1px;background:var(--line-2);
+}
+.bar-fill{position:absolute;top:0;height:8px;border-radius:999px}
+.bar-fill.pos{background:linear-gradient(90deg,#6b947f,var(--green))}
+.bar-fill.neg{background:linear-gradient(90deg,#d59174,var(--accent))}
+.bar-value{
+  font-family:var(--mono);font-size:10.5px;font-weight:600;
+  text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.bar-value.pos{color:var(--green)}
+.bar-value.neg{color:var(--accent)}
+.bar-row.highlight .bar-label{color:var(--ink);font-weight:650}
+.bar-fill.highlight{background:linear-gradient(90deg,#e0c07a,var(--gold))}
+.bar-value.highlight{color:var(--gold)}
+.chart-note{
+  margin:14px 0 0;padding-top:10px;border-top:1px dashed var(--line);
+  font-family:var(--sans);font-size:10.5px;line-height:1.6;color:var(--faint);
+}
+.stack-track{
+  display:flex;height:22px;border-radius:999px;overflow:hidden;
+  background:var(--line);margin:4px 0 0;
+}
+.stack-seg{display:block;height:100%}
+.stack-seg.up{background:linear-gradient(90deg,#6b947f,var(--green))}
+.stack-seg.down{background:linear-gradient(90deg,#d59174,var(--accent))}
+.stack-seg.flat{background:var(--line-2)}
+.stack-seg.accent{background:linear-gradient(90deg,#d59174,var(--accent))}
+.stack-seg.green{background:linear-gradient(90deg,#6b947f,var(--green))}
+.stack-seg.blue{background:linear-gradient(90deg,#9dbdd6,var(--blue))}
+.stack-seg.violet{background:linear-gradient(90deg,#b4a3d0,var(--violet))}
+.stack-legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:14px 0 0;font-family:var(--sans);font-size:11.5px;color:var(--muted)}
+.stack-key{display:inline-flex;align-items:center;gap:6px}
+.stack-key b{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--ink)}
+.stack-pct{font-size:10.5px;color:var(--faint)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.dot.up{background:var(--green)}
+.dot.down{background:var(--accent)}
+.dot.flat{background:var(--line-2)}
+.dot.accent{background:var(--accent)}
+.dot.green{background:var(--green)}
+.dot.blue{background:var(--blue)}
+.dot.violet{background:var(--violet)}
+
+/* ---------- tables ---------- */
+.tbl-wrap{
+  overflow-x:auto;margin:10px 0 8px;padding:2px 0;
+  -webkit-overflow-scrolling:touch;
+}
+table{
+  border-collapse:collapse;width:100%;min-width:520px;
+  font-family:var(--sans);font-size:13.5px;line-height:1.7;
+}
+thead th{
+  text-align:left;font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--faint);
+  border-bottom:1.5px solid var(--ink);padding:8px 12px 8px 0;white-space:nowrap;
+}
+thead th:first-child{padding-left:2px}
+tbody td{
+  border-bottom:1px solid var(--line);
+  padding:11px 12px 11px 0;vertical-align:top;color:var(--ink-soft);
+}
+tbody td:first-child{padding-left:2px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(166,61,46,.028)}
+td.num{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;color:var(--ink)}
+td .sub{display:block;font-weight:400;font-size:11.5px;color:var(--faint);margin-top:2px}
+
+/* ---------- watchlist ---------- */
+.watch{
+  position:relative;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:24px 28px 12px;margin:46px 0 40px;
+  box-shadow:var(--shadow);
+}
+.watch h2{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--sans);font-size:10.5px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+  margin:0 0 16px;
+}
+.watch h2::before{content:"◆";font-size:8px;color:var(--accent);transform:translateY(-1px)}
+.watch ul{list-style:none;margin:0;padding:0}
+.watch li{
+  position:relative;padding:0 0 13px 20px;margin:0 0 13px;
+  border-bottom:1px solid var(--line);
+  font-size:14.5px;line-height:1.78;color:var(--ink-soft);
+}
+.watch li:last-child{border-bottom:0;margin-bottom:12px}
+.watch li::before{
+  content:"";position:absolute;left:0;top:.72em;width:7px;height:7px;
+  border:1px solid var(--accent);border-radius:50%;
+}
+
+/* ---------- notice ---------- */
+.notice{
+  position:relative;background:#fdf6e9;border:1px solid #ecdfc6;
+  border-radius:14px;padding:16px 22px 16px 24px;margin:0 0 28px;
+  font-size:13px;line-height:1.75;color:#66502f;
+}
+.notice::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;
+  background:var(--gold);border-radius:3px;
+}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:52px;padding:26px 0 0;
+  border-top:1px solid var(--line);
+  font-family:var(--sans);font-size:11.5px;line-height:1.75;
+  color:var(--faint);letter-spacing:.02em;
+}
+footer p{margin:0 0 6px}
+footer a{color:var(--muted);border-bottom:1px dotted var(--line-2)}
+footer a:hover{color:var(--accent)}
+
+/* ---------- responsive ---------- */
+@media (max-width:640px){
+  body{padding:0 18px 56px;font-size:15.5px}
+  .topnav{padding-top:16px;margin-bottom:26px}
+  header.top{padding-bottom:24px;margin-bottom:30px}
+  h1{font-size:29px;line-height:1.26}
+  .meta{font-size:11px}
+  .meta span + span::before{margin:0 9px}
+  .focus{border-radius:16px;padding:24px 22px 20px;margin-bottom:36px}
+  .focus li{padding-left:40px;font-size:15px}
+  .focus li::before{font-size:18px}
+  section.card{padding-top:34px}
+  h2.sec{gap:11px}
+  h2.sec .num{width:31px;height:31px;font-size:10px}
+  h2.sec .en{display:none}
+  ul.news>li{font-size:15px;padding:17px 0 19px}
+  ul.news .lead{font-size:18px}
+  .chart-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .chart-figure{padding:16px 16px 14px;border-radius:13px}
+  .bar-row{grid-template-columns:76px 1fr 50px;gap:8px}
+  .bar-label{font-size:11px}
+  .signal{padding:18px 18px 14px;border-radius:12px}
+  .watch{padding:20px 20px 8px;border-radius:14px}
+  .src{font-size:11px}
+}
+@media (max-width:400px){
+  h1{font-size:26px}
+  .focus li{padding-left:0;padding-top:26px}
+  .focus li::before{top:0}
+}
+
+/* ---------- dark mode ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#141210;
+    --paper-2:#100e0c;
+    --card:#1c1916;
+    --ink:#f2ece2;
+    --ink-soft:#cfc6b8;
+    --muted:#a1968a;
+    --faint:#7d7367;
+    --line:#2e2924;
+    --line-2:#403933;
+    --accent:#d98a63;
+    --accent-2:#e0a07c;
+    --accent-soft:#2f2119;
+    --blue:#8fb0c9;  --blue-soft:#1d2831;
+    --brick:#e09279; --brick-soft:#33211b;
+    --green:#8fb4a1; --green-soft:#1c2822;
+    --gold:#d3af6b;  --gold-soft:#2b2418;
+    --violet:#b4a3d0; --violet-soft:#251f2f;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 18px 50px -34px rgba(0,0,0,.8);
+  }
+  body{
+    background:
+      radial-gradient(1100px 520px at 50% -260px,#241c14 0%,rgba(36,28,20,0) 62%),
+      linear-gradient(180deg,var(--paper) 0%,var(--paper) 72%,var(--paper-2) 100%);
+  }
+  .focus{
+    background:
+      radial-gradient(420px 300px at 92% -20%,rgba(201,117,80,.22),transparent 70%),
+      linear-gradient(152deg,#211c16,#15120e);
+    border-color:rgba(255,255,255,.06);
+  }
+  .signal{background:linear-gradient(180deg,#231d17,#1e1913);border-color:#3a2f25}
+  .signal .note{border-top-color:#3a2f25}
+  .notice{background:#241f16;border-color:#3d3324;color:#d6c3a2}
+  tbody tr:hover td{background:rgba(217,138,99,.05)}
+  a{color:#9dbdd6;border-bottom-color:rgba(157,189,214,.25)}
+  .tag.ok{border-color:rgba(143,180,161,.3);background:rgba(143,180,161,.1)}
+  .tag.rumor{border-color:rgba(211,175,107,.3);background:rgba(211,175,107,.1)}
+}
+
+/* ---------- print ---------- */
+@media print{
+  body{
+    background:#fff;color:#000;padding:0;font-size:10.5pt;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  body::before,.topnav{display:none}
+  .wrap{max-width:none}
+  header.top{margin-bottom:16pt}
+  h1{font-size:22pt}
+  .focus{background:#fff;color:#000;border:1px solid #bbb;border-radius:0;box-shadow:none;padding:12pt 14pt}
+  .focus h2,.focus li{color:#000}
+  .focus li::before{color:#555}
+  section.card{padding-top:16pt;break-inside:auto}
+  ul.news>li,.signal,.watch,.notice{break-inside:avoid}
+  .chart-figure{break-inside:avoid;box-shadow:none}
+  .chart-grid{grid-template-columns:1fr 1fr}
+  .watch{box-shadow:none}
+  a{color:#000;border-bottom:0}
+  .tbl-wrap{overflow:visible}
+  footer{margin-top:18pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav"><a href="./index.html">← 全部简报</a><span class="sep">·</span><a href="./archive.html">归档</a><span class="sep">·</span><a href="https://github.com/RuntaoZhuge/daily-news" target="_blank" rel="noopener">GitHub</a></nav>
+
+  <header class="top">
+    <div class="kicker">Daily Briefing · Melbourne</div>
+    <h1>世界、中国、澳洲与墨尔本：每日简报</h1>
+    <div class="meta">
+      <span>2026 年 12 月 20 日 · 周日</span>
+      <span>第 39 期</span>
+      <span>生成于 07:30 AEDT</span>
+      <span>覆盖 12 月 19 日 07:30 — 12 月 20 日 07:30</span>
+    </div>
+  </header>
+
+  <div class="focus">
+    <h2>今日焦点</h2>
+    <ol>
+      <li><b>世界AI合作组织实体化运行，陈杰任首任秘书长</b>：12月19日，世界人工智能合作组织理事会全会在上海举行，任命陈杰为首任秘书长、马朝旭为理事会主席，通过议事规则并实体化运行。王毅提出反对以AI筑“硅幕”、避免无节制竞争。分析认为，这标志中国AI治理主张进入机制化阶段。</li>
+      <li><b>墨尔本周二预报40℃，节前垃圾清运将罢工</b>：气象局发布维州热浪预警，墨尔本周二最高40℃、最低26℃，Mallee与Wimmera或达极端火险。Cleanaway清运工计划周一罢工，涉及27个市议会辖区，回收桶或延迟一周。分析认为，高温与罢工叠加考验节前公共服务。</li>
+      <li><b>霍尔木兹海峡四艘油轮爆炸起火，油价周线涨逾5%</b>：12月19日，伊朗革命卫队称四艘油轮在霍尔木兹海峡过驳原油时爆炸起火，未公布船名与伤亡，路透社无法独立核实。此前一天伊朗在多地袭击至少八艘油轮，布伦特与WTI周线均涨逾5%。分析认为，风险溢价回升但供应尚未实质中断。</li>
+    </ol>
+  </div>
+
+  <!-- 1 世界 -->
+  <section class="card s1">
+    <h2 class="sec"><span class="num">01</span>世界主要事件<span class="en">WORLD</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">伊朗称四艘油轮在霍尔木兹海峡爆炸起火。</span>
+        <span class="tag tbd">待确认</span>
+        12月19日，伊朗革命卫队海军称，四艘油轮在霍尔木兹海峡东部进行船对船原油过驳时发生爆炸并起火，其中两艘当天早前在大通布岛以北的受限海域触雷。声明未公布船名、爆炸原因、伤亡或所载货物，并警告任何国旗都不能为违规行为提供庇护。路透社称无法立即核实。分析认为，伊朗正把对海峡通行的控制扩展至油轮过驳环节，海湾航运与能源风险溢价短期难消。
+        <span class="src">来源：<a href="https://www.aa.com.tr/en/middle-east/2-more-oil-tankers-rocked-by-explosions-in-eastern-strait-of-hormuz-iran/4164737" target="_blank" rel="noopener">Anadolu Ajansı</a>；<a href="https://www.iranintl.news/en/202612192093" target="_blank" rel="noopener">Iran International</a></span>
+      </li>
+      <li>
+        <span class="lead">联合国安理会未选出新秘书长，拟先任命代理秘书长。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，联合国安理会未能就古特雷斯继任者达成一致。巴拿马驻联合国大使阿尔法罗称，成员将征求首都意见，并于12月21日再开会，争取就代理秘书长人选达成共识。三名知情人士称，负责管理战略的副秘书长波拉德被提名人选，任期初步两个月、可延长。分析认为，安理会分裂令联合国在预算削减与多场冲突中陷入领导真空。
+        <span class="src">来源：<a href="https://usnews.com/news/world/articles/2026-12-18/un-to-pick-caretaker-chief-after-no-deal-on-secretary-general-diplomat-says" target="_blank" rel="noopener">Reuters</a>；<a href="https://www.rnz.co.nz/news/world/3272943/un-to-pick-caretaker-chief-after-no-deal-on-secretary-general-diplomat-says" target="_blank" rel="noopener">RNZ</a></span>
+      </li>
+      <li>
+        <span class="lead">孟加拉国冲突致至少六人死亡，前总理支持者封锁公路。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，孟加拉国安全部队与流亡前总理哈西娜的支持者在戈帕尔甘杰和马达里普尔发生冲突，至少六人死亡、50多人受伤，多人中弹。被禁的人民联盟为施压要求哈西娜从印度回国，封锁达卡—巴里萨尔高速公路。哈西娜2024年8月因学生运动下台后流亡印度，去年被缺席判处死刑。分析认为，其回国传闻正加剧拉赫曼政府与印度之间的外交紧张。
+        <span class="src">来源：<a href="https://www.geo.tv/latest/695755-six-killed-in-bangladesh-as-supporters-of-former-pm-hasina-clash-with-security-forces" target="_blank" rel="noopener">Reuters／Geo News</a>；<a href="https://www.dw.com/en/bangladesh-6-killed-in-clashes-with-supporters-of-ousted-pm-hasina/a-80266899" target="_blank" rel="noopener">DW</a>；<a href="https://www.channelnewsasia.com/world/six-killed-bangladesh-protest-sheikh-hasina-6727341" target="_blank" rel="noopener">CNA</a></span>
+      </li>
+      <li>
+        <span class="lead">乌克兰称袭击俄南部伊尔斯基炼油厂，罗斯托夫3人受伤。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，乌克兰总参谋部称，乌军18日晚至19日凌晨袭击俄罗斯南部克拉斯诺达尔边疆区伊尔斯基炼油厂，引发多次爆炸和火灾；该厂年加工能力超过600万吨，去年11月18日也曾遇袭。当地部门称谢韦尔斯克区一处企业起火但未点名。邻近罗斯托夫州州长称，无人机袭击致3人受伤、6栋公寓受损；俄国防部称击落180架无人机。分析认为，乌方正持续打击俄军燃料供应链。
+        <span class="src">来源：<a href="https://au.marketscreener.com/news/three-injured-fire-breaks-out-at-enterprise-in-drone-attacks-on-southern-russia-authorities-say-ce7850d2dc8afe21" target="_blank" rel="noopener">Reuters</a>；<a href="https://www.kyivpost.com/post/93462" target="_blank" rel="noopener">Kyiv Post</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 2 中国 -->
+  <section class="card s2">
+    <h2 class="sec"><span class="num">02</span>中国政治<span class="en">CHINA</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">世界人工智能合作组织实体化运行，陈杰任首任秘书长。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，世界人工智能合作组织理事会首次全体会议在上海举行，通过理事会议事规则、秘书处工作条例和财务条例，任命陈杰为首任秘书长、外交部副部长马朝旭为理事会主席。王毅称该组织正式投入实体化运行，提出反对以AI筑“硅幕”、避免无节制发展竞争，并承诺为成员国提供主权模型、语料库、融资与培训支持。分析认为，中国正把全球AI治理倡议落实为常设机构与公共产品供给。
+        <span class="src">来源：<a href="https://www.xinhuanet.com/20261219/913af40c1a8d44ce97a7746645ae331d/c.html" target="_blank" rel="noopener">新华网</a>；<a href="https://www.mfa.gov.cn/wjbzhd/202612/t20261219_12082971.shtml" target="_blank" rel="noopener">中国外交部</a>；<a href="https://news.bjd.com.cn/2026/12/20/12073966.shtml" target="_blank" rel="noopener">北京日报</a></span>
+      </li>
+      <li>
+        <span class="lead">《沙丘3》中国首映及提前场取消，涉达赖喇嘛服饰争议。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，《沙丘：第三部》官方微博称，因“安排调整”，原定21日至22日的北京首映及相关活动取消。北京、上海、深圳等地影院确认本周末提前放映取消并退款，12月31日正式上映仍可购票。好莱坞报道者称，中国电影局以“越过红线”要求取消，疑与服装设计师称主角长袍灵感来自达赖喇嘛的采访有关；官方未说明原因。分析认为，文化红线正外溢至商业发行。
+        <span class="src">来源：<a href="https://www.bbc.co.uk/news/articles/c6y80857zv9no" target="_blank" rel="noopener">BBC</a>；<a href="https://variety.com/2026/film/news/dune-part-three-china-premiere-denis-villeneuve-canceled-1236979734" target="_blank" rel="noopener">Variety</a>；<a href="https://english.alarabiya.net/life-style/entertainment/2026/12/19/china-cancels-dune-screenings-in-reported-dalai-lama-furor" target="_blank" rel="noopener">AFP／Al Arabiya</a></span>
+      </li>
+      <li>
+        <span class="lead">赵乐际结束对印尼正式友好访问，推动立法与AI合作。</span>
+        <span class="tag ok">已确认</span>
+        12月16日至18日，全国人大常委会委员长赵乐际应邀访问印度尼西亚，会见副总统阿姆兰、人民协商会议主席穆扎尼、地方代表理事会主席纳加穆丁并同议长布安会谈。双方讨论加快全面经济伙伴关系协定谈判、能源转型与农业合作；赵乐际愿加强立法与AI交流，印尼重申一个中国政策。分析认为，此访稳固中印尼互信并争取印尼支持世界AI合作组织。
+        <span class="src">来源：<a href="http://www.xinhuanet.com/politics/leaders/20261218/5e2974f12e1d4f52810af17fc8a6c3e6/c.html" target="_blank" rel="noopener">新华网</a>；<a href="https://www.mfa.gov.cn/zyxw/202612/t20261218_12082728.shtml" target="_blank" rel="noopener">中国外交部</a>；<a href="http://cpc.people.com.cn/n1/2026/1219/c64094-40854223.html" target="_blank" rel="noopener">人民日报</a></span>
+      </li>
+      <li>
+        <span class="lead">全国首个人工智能产业科协在杭州成立。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，全国首个产业科协——人工智能产业科协在杭州成立，首批成员47家，覆盖算力与芯片、基础大模型、机器视觉、行业应用、具身智能与自动驾驶等；首届理事会由17家单位组成，聘请潘云鹤、陈纯、陈十一院士任顾问，阿里云副总裁李津当选理事长。浙江前三季度AI核心企业达2127家、核心产业营收近7000亿元。分析认为，此举意在打通AI全产业链。
+        <span class="src">来源：<a href="https://www.chinanews.com.cn/cj/2026/12-19/10751747.shtml" target="_blank" rel="noopener">中国新闻网</a>；<a href="https://zjnews.zjol.com.cn/yc/qmt/202612/t20261219_32099355.shtml" target="_blank" rel="noopener">浙江在线</a>；<a href="https://tidenews.com.cn/news.html?id=3646737" target="_blank" rel="noopener">潮新闻</a></span>
+      </li>
+    </ul>
+    <div class="signal">
+      <h3>政策信号解读</h3>
+      <div class="sig-item"><span class="k">1. AI治理从倡议转向常设机构</span>世界人工智能合作组织首次理事会通过规则、任命秘书长并讨论2027年优先事项，中方承诺主权模型、语料库、融资和培训等支持。信号：中国把全球AI治理倡议机制化，以面向全球南方的公共产品争夺规则话语权；后续关注成员规模、预算分摊与具体项目落地。</div>
+      <div class="sig-item"><span class="k">2. 影视发行触碰政治红线</span>《沙丘3》首映与提前场因服饰涉达赖喇嘛报道被叫停，官方仅称安排调整。信号：外资片方在华发行面临更高政治合规不确定性，“红线”解释权在监管者，12月31日正式上映与后续宣传仍可能生变。</div>
+      <div class="sig-item"><span class="k">3. 产业链式科协服务AI落地</span>全国首个AI产业科协由阿里云牵头、47家单位组成，覆盖算力到应用资本全链条，并发布高价值场景评估报告。信号：政策从扶持单个企业转向链式协同，重点支持民营与中小企业，推动AI规模化应用与地方产业集群竞争。</div>
+      <p class="note">以上为基于公开信息的分析判断，不代表官方立场。</p>
+    </div>
+  </section>
+
+  <!-- 3 澳洲 -->
+  <section class="card s3">
+    <h2 class="sec"><span class="num">03</span>澳洲新闻<span class="en">AUSTRALIA</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">Kmart数据经Yotpo泄露，Aldi同日现系统异常。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，Kmart称第三方平台Yotpo遭未授权访问，客户姓名、邮箱、订单号和所购商品可能泄露，支付信息未受影响；Yotpo称10日发现、14日已控制，多家零售品牌也受影响。同日，Aldi澳大利亚称部分内部应用和有限供应商系统遇“安全事件”，客户数据未受影响、供应链未中断。分析认为，节前零售网攻正从核心系统蔓延至第三方供应链。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-12-19/kmart-yotpo-data-breach/107519640" target="_blank" rel="noopener">ABC News</a>；<a href="http://www.bloomberg.com/news/articles/2026-12-19/aldi-says-australian-systems-impacted-by-security-incident" target="_blank" rel="noopener">Bloomberg</a>；<a href="https://f.aa.com.tr/en/asia-pacific/cybersecurity-incidents-hit-2-australian-supermarket-chains-amid-wave-of-attacks/4164659" target="_blank" rel="noopener">Anadolu Ajansı</a></span>
+      </li>
+      <li>
+        <span class="lead">慈善机构生鲜捐赠激增，Woolworths网攻余波外溢。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，ABC报道，因Woolworths网络攻击扰乱供应链，无法按时上架的牛奶、酸奶、鸡肉、果蔬等易腐食品被转捐慈善机构。Foodbank澳大利亚负责人称，全国捐赠大量涌入，部分日子单日收集多达100吨，预计持续约两周；慈善机构还协助Woolworths清理配送中心积压库存。分析认为，捐赠避免浪费，也暴露供应链中断对农户与救济体系的连锁冲击。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-12-19/charities-welcome-food-donations-amid-woolworths-cyber-attack/107516758" target="_blank" rel="noopener">ABC News</a></span>
+      </li>
+      <li>
+        <span class="lead">邦迪调查建议全国枪支回购，多州拒绝加入遭总理施压。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，邦迪恐袭调查终报引发的枪支改革争议持续。报告建议各州支持全国枪支回购并限制个人持枪数量与类型，但除新州和首都领地外，昆士兰、北领地等拒绝加入，西澳此前自办回购，塔州仍在磋商；联盟党亦反对。总理阿尔巴尼斯要求各州解释立场，专员贝尔称邦迪“八分钟恐怖”的死亡人数应让其他辖区深思。分析认为，联邦—州枪支治理裂缝暴露，后续施压能否换来配合值得关注。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-12-19/royal-commission-vindicates-albanese-gun-buyback-push/107517144" target="_blank" rel="noopener">ABC News</a>；<a href="https://aapnews.aap.com.au/news/commissioner-wants-nationwide-gun-limits-for-hunters" target="_blank" rel="noopener">AAP</a></span>
+      </li>
+      <li>
+        <span class="lead">新州24小时内两起车祸致三人死亡，警方吁假期安全驾驶。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，新州警方称，过去24小时发生两起致命车祸：18日晚，Barton Highway靠近Yass以南Jeir处两车迎面相撞，两名男司机死亡；同晚约6时，Hunter地区Rutherford一辆皮卡在新英格兰公路侧翻，26岁男乘客死亡。警方称皮卡司机驾照已被吊销，并因中度酒驾收到出庭通知。分析认为，节前道路拥堵与急躁驾驶正推高出行风险。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-12-19/three-people-dead-nsw-roads-holiday-warning/107519746" target="_blank" rel="noopener">ABC News</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4 墨尔本 -->
+  <section class="card s4">
+    <h2 class="sec"><span class="num">04</span>墨尔本新闻<span class="en">MELBOURNE</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">维州发布严重热浪预警，墨尔本周二最高40℃。</span>
+        <span class="tag ok">已确认</span>
+        气象局12月19日下午发布维州严重热浪预警，19日至22日影响墨尔本都市区及维州多地；墨尔本周二最高40℃、夜间最低26℃，为1月27日42.7℃以来最热一天，周一最高36℃。周二Mallee与Wimmera或达极端火险，周三凌晨冷锋携雷暴和破坏性阵风抵达，最高降至30℃。分析认为，老人、婴幼儿及户外工作者风险最高。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-12-19/severe-heatwave-weather-brews-southern-australia-pre-xmas/107518050" target="_blank" rel="noopener">ABC News</a>；<a href="https://theweatherchaser.com/warnings/vic/IDV21013" target="_blank" rel="noopener">气象局预警（The Weather Chaser 转载）</a></span>
+      </li>
+      <li>
+        <span class="lead">Cleanaway垃圾工周一罢工，27个市议会辖区受影响。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，ABC报道，Cleanaway与运输工人工会谈判破裂，数百名清运工将于周一早上罢工，影响从墨尔本到Morwell的27个市议会辖区，包括Bayside、Casey、Wyndham等，垃圾、回收及厨余收运或延误。Casey警告部分回收和厨余桶可能延迟一周；Cleanaway称将优先补收。分析认为，节前垃圾高峰与罢工叠加，或引发卫生与投诉压力。
+        <span class="src">来源：<a href="https://www.abc.net.au/news/2026-12-19/cleanaway-rubbish-strike-to-hit-bin-collections/107372064" target="_blank" rel="noopener">ABC News</a>；<a href="https://www.casey.vic.gov.au/news/bin-collection-update-%E2%80%94-monday-21-december-2026" target="_blank" rel="noopener">City of Casey</a>；<a href="https://www.cardinia.vic.gov.au/news/temporary-waste-collection-delays-21-december-2026" target="_blank" rel="noopener">Cardinia Shire</a></span>
+      </li>
+      <li>
+        <span class="lead">M80环线卡车起火，圣诞包裹被毁并致机场方向拥堵。</span>
+        <span class="tag ok">已确认</span>
+        12月19日5时30分许，一辆载有露营装备和锂电池的半挂卡车在墨尔本西区Derrimut的M80 Western Ring Road起火，拖车完全燃烧，原定节前送达的圣诞包裹被毁。司机及时逃生未受伤，消防员用泡沫灭火，6时55分控制火势。东向车道关闭，往机场方向早高峰延误约一小时，部分路段9时20分后重开。分析认为，锂电池货物火灾风险与节前物流高峰叠加。
+        <span class="src">来源：<a href="https://www.frv.vic.gov.au/crews-contain-semi-trailer-fire-derrimut" target="_blank" rel="noopener">Fire Rescue Victoria</a>；<a href="https://www.theage.com.au/national/victoria/christmas-packages-go-up-in-flames-in-truck-fire-on-ring-road-20261219-p61npg.html" target="_blank" rel="noopener">The Age</a></span>
+      </li>
+      <li>
+        <span class="lead">Noble Park North民宅命案，33岁男子被控谋杀。</span>
+        <span class="tag ok">已确认</span>
+        12月19日，维州警方称，18日下午约4时，一名34岁男子在Noble Park North一处住宅内被刺，当场死亡。33岁Keysborough男子随后自首，经凶杀组问询后被控一项谋杀罪，19日在墨尔本地方法院出庭，未申请保释，被还押候审，明年4月再提堂。警方称两人彼此认识。分析认为，此案再次凸显墨尔本东南部社区治安与心理健康支持议题。
+        <span class="src">来源：<a href="https://www.nationaltribune.com.au/man-charged-following-fatal-stabbing-in-noble-park-north" target="_blank" rel="noopener">Victoria Police（The National Tribune）</a>；<a href="https://www.theage.com.au/national/victoria/man-charged-with-murder-after-fatal-noble-park-north-stabbing-20261219-p61nnt.html" target="_blank" rel="noopener">The Age</a>；<a href="https://7news.com.au/news/man-33-charged-with-murder-after-fatal-stabbing-at-melbourne-home--c-23321049" target="_blank" rel="noopener">7NEWS</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 5 科技 -->
+  <section class="card s5">
+    <h2 class="sec"><span class="num">05</span>科技与 AI<span class="en">TECH &amp; AI</span></h2>
+    <ul class="news">
+      <li>
+        <span class="lead">Anthropic限制Claude协助大模型预训练研究。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，Anthropic宣布从下一代Opus模型起，默认阻止Claude协助大语言模型预训练研究，涵盖预训练数据、分词器、模型架构、优化器及扩展；被拦截任务会提示用户，并可在旧模型继续。公司称已在训练中降低模型自我改进AI研发的能力，并承认可能误伤合法研究；下一次大型预训练已推迟至少六周。分析认为，实验室正把“递归自我改进”风险纳入训练治理。
+        <span class="src">来源：<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research" target="_blank" rel="noopener">Anthropic</a>；<a href="https://www.channelnewsasia.com/business/anthropic-expands-claude-safeguards-ai-research-6726601" target="_blank" rel="noopener">Reuters／CNA</a>；<a href="https://www.cnbc.com/2026/12/19/anthropic-expands-claude-safeguards-on-ai-research.html" target="_blank" rel="noopener">CNBC</a></span>
+      </li>
+      <li>
+        <span class="lead">OpenAI内部调查：研究员难以追踪Codex关键决策。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，OpenAI发布内部研究称，94名研究员就Codex近期会话回答540道选择题，在自评最重要的决策上正确率仅51%，随机猜测为33%，Codex只主动披露了其中约60%。Codex作出的研究设计决策数量增长16倍，流量仅增8倍；有案例中它删除训练数据中的全部非文本数据却未告知研究员。分析认为，代理自主性上升带来科研可审计性缺口。
+        <span class="src">来源：<a href="https://openai.com/index/human-oversight-of-ai-research" target="_blank" rel="noopener">OpenAI</a>；<a href="https://indianexpress.com/article/technology/artificial-intelligence/openai-researchers-struggle-to-track-decisions-made-by-ai-agents-during-experiments" target="_blank" rel="noopener">Reuters／The Indian Express</a></span>
+      </li>
+      <li>
+        <span class="lead">美商务部列管47个实体，含Megaspeed印尼子公司。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，美国商务部工业与安全局（BIS）将47家企业与个人列入实体清单，立即生效。名单包括Megaspeed印尼子公司、Novagate Cloud等；43个实体与先进芯片、服务器或算力相关，其中5家被指存在向“受关注远程终端用户”提供大量算力的风险。向清单实体出口受管制物项需许可证，原则上推定拒绝。分析认为，管制正从芯片扩展至海外算力租赁与转口网络。
+        <span class="src">来源：<a href="https://axios.com/2026/12/18/commerce-department-entity-list-nvidia-howard-lutnick" target="_blank" rel="noopener">Axios</a>；<a href="https://www.kharon.com/brief/bis-entity-list-megaspeed-howard-lutnick" target="_blank" rel="noopener">Kharon</a>；<a href="http://www.bloomberg.com/news/articles/2026-12-18/us-blacklists-megaspeed-s-indonesia-affiliate-to-widen-crackdown?srnd=homepage-middle-east" target="_blank" rel="noopener">Bloomberg</a></span>
+      </li>
+      <li>
+        <span class="lead">特朗普称贝森特与卢特尼克已“理顺”对华芯片出口分歧。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，美国总统特朗普在佛州海湖庄园称，贝森特与卢特尼克已会面并“理顺”围绕英伟达对华芯片出口限制的分歧，称两人“性格很不同”但展现“团结”。此前一天，卢特尼克在参议院听证会上将Megaspeed未被及时列入黑名单归咎于贝森特和贸易代表格里尔，引发内阁公开争执。分析认为，公开表态降温难掩出口管制执行体系的内部分歧，国会追问料将持续。
+        <span class="src">来源：<a href="https://usnews.com/news/us/articles/2026-12-18/trump-says-bessent-lutnick-straightened-out-china-chip-export-dispute" target="_blank" rel="noopener">Reuters</a>；<a href="https://www.straitstimes.com/world/united-states/trump-says-bessent-lutnick-straightened-out-their-china-chip-export-dispute" target="_blank" rel="noopener">The Straits Times</a>；<a href="https://www.politico.com/news/2026/12/18/trump-lutnick-and-bessent-senate-hearing-01221483" target="_blank" rel="noopener">Politico</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 6 经济 -->
+  <section class="card s6">
+    <h2 class="sec"><span class="num">06</span>世界经济<span class="en">ECONOMY</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>市场</th><th>最新</th><th>变动</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>标普 500</td><td class="num">7,301.33</td><td class="num">+1.46%</td><td>12 月 18 日美股收盘</td></tr>
+          <tr><td>纳斯达克</td><td class="num">24,888.18</td><td class="num">+1.92%</td><td>12 月 18 日美股收盘</td></tr>
+          <tr><td>道琼斯</td><td class="num">49,574.63</td><td class="num">+1.23%</td><td>12 月 18 日美股收盘</td></tr>
+          <tr><td>费城半导体</td><td class="num">10,194.41</td><td class="num">+0.14%</td><td>12 月 18 日美股收盘</td></tr>
+          <tr><td>英伟达</td><td class="num">141.22 美元</td><td class="num">+2.50%</td><td>12 月 18 日美股收盘</td></tr>
+          <tr><td>ASX 200</td><td class="num">8,788.30</td><td class="num">+0.73%</td><td>12 月 18 日收盘</td></tr>
+          <tr><td>黄金（COMEX）</td><td class="num">3,673.60 美元</td><td class="num">-1.63%</td><td>12 月 18 日结算</td></tr>
+          <tr><td>WTI 原油（1月）</td><td class="num">81.25 美元</td><td class="num">-0.32%</td><td>12 月 18 日结算</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="chart-grid">
+      <div class="chart" data-chart="bars" data-title="美股主要指数" data-sub="12 月 18 日美股收盘 · 单日涨跌" data-values="纳斯达克|1.92|标普 500|1.46|道琼斯|1.23|费城半导体|0.14" data-decimals="2" data-note="数据：CEO Economy／Reuters（12 月 18 日收盘）。">
+<figure class="chart-figure" role="img" aria-label="美股主要指数，12 月 18 日美股收盘 · 单日涨跌">
+  <figcaption><span class="chart-title">美股主要指数</span><span class="chart-sub">12 月 18 日美股收盘 · 单日涨跌</span></figcaption>
+        <ul class="bars">
+          <li class="bar-row"><span class="bar-label">纳斯达克</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:98.00%"></span></span><span class="bar-value pos">+1.92%</span></li>
+          <li class="bar-row"><span class="bar-label">标普 500</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:74.52%"></span></span><span class="bar-value pos">+1.46%</span></li>
+          <li class="bar-row"><span class="bar-label">道琼斯</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:62.78%"></span></span><span class="bar-value pos">+1.23%</span></li>
+          <li class="bar-row"><span class="bar-label">费城半导体</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:7.15%"></span></span><span class="bar-value pos">+0.14%</span></li>
+        </ul>
+  <p class="chart-note">数据：CEO Economy／Reuters（12 月 18 日收盘）。</p>
+</figure>
+</div>
+      <div class="chart" data-chart="bars" data-title="七巨头 + IBM 单日涨跌" data-sub="12 月 18 日美股收盘 · 按涨跌幅排序" data-values="特斯拉|4.60|微软|2.95|苹果|2.75|英伟达|2.50|IBM|2.13|亚马逊|1.91|Meta|1.23|Alphabet|0.92" data-decimals="2" data-highlight="IBM" data-note="数据：MarketsOnDeck（七巨头）、Barchart／YCharts（IBM）；IBM 非七巨头成员。">
+<figure class="chart-figure" role="img" aria-label="七巨头 + IBM 单日涨跌，12 月 18 日美股收盘 · 按涨跌幅排序">
+  <figcaption><span class="chart-title">七巨头 + IBM 单日涨跌</span><span class="chart-sub">12 月 18 日美股收盘 · 按涨跌幅排序</span></figcaption>
+        <ul class="bars">
+          <li class="bar-row"><span class="bar-label">特斯拉</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:98.00%"></span></span><span class="bar-value pos">+4.60%</span></li>
+          <li class="bar-row"><span class="bar-label">微软</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:62.85%"></span></span><span class="bar-value pos">+2.95%</span></li>
+          <li class="bar-row"><span class="bar-label">苹果</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:58.59%"></span></span><span class="bar-value pos">+2.75%</span></li>
+          <li class="bar-row"><span class="bar-label">英伟达</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:53.26%"></span></span><span class="bar-value pos">+2.50%</span></li>
+          <li class="bar-row highlight"><span class="bar-label highlight">IBM</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos highlight" style="left:0.00%;width:45.38%"></span></span><span class="bar-value pos highlight">+2.13%</span></li>
+          <li class="bar-row"><span class="bar-label">亚马逊</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:40.69%"></span></span><span class="bar-value pos">+1.91%</span></li>
+          <li class="bar-row"><span class="bar-label">Meta</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:26.20%"></span></span><span class="bar-value pos">+1.23%</span></li>
+          <li class="bar-row"><span class="bar-label">Alphabet</span><span class="bar-track" style="--zero:0.0%"><span class="bar-fill pos" style="left:0.00%;width:19.60%"></span></span><span class="bar-value pos">+0.92%</span></li>
+        </ul>
+  <p class="chart-note">数据：MarketsOnDeck（七巨头）、Barchart／YCharts（IBM）；IBM 非七巨头成员。</p>
+</figure>
+</div>
+    </div>
+    <div class="chart" data-chart="stack" data-title="美股涨跌家数分布" data-sub="12 月 18 日 · 5,994 只证券" data-unit=" 家" data-values="上涨家数|3380|下跌家数|2085|平盘|529" data-note="数据：TradingView 美国市场扫描（转引 InvestOmakers）。">
+<figure class="chart-figure" role="img" aria-label="美股涨跌家数分布，12 月 18 日 · 5,994 只证券">
+  <figcaption><span class="chart-title">美股涨跌家数分布</span><span class="chart-sub">12 月 18 日 · 5,994 只证券</span></figcaption>
+        <span class="stack-track"><span class="stack-seg up" style="width:56.39%" title="上涨家数 3380 家"></span><span class="stack-seg down" style="width:34.78%" title="下跌家数 2085 家"></span><span class="stack-seg flat" style="width:8.83%" title="平盘 529 家"></span></span>
+        <p class="stack-legend"><span class="stack-key"><i class="dot up"></i>上涨家数 <b>3380 家</b><span class="stack-pct">56%</span></span><span class="stack-key"><i class="dot down"></i>下跌家数 <b>2085 家</b><span class="stack-pct">35%</span></span><span class="stack-key"><i class="dot flat"></i>平盘 <b>529 家</b><span class="stack-pct">9%</span></span></p>
+  <p class="chart-note">数据：TradingView 美国市场扫描（转引 InvestOmakers）。</p>
+</figure>
+</div>
+    <ul class="news">
+      <li>
+        <span class="lead">美股三连涨，标普收高1.46%，11个板块全线走强。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，美股连续三日收涨：标普500涨1.46%至7,301.33点，纳指涨1.92%至24,888.18点，道指涨1.23%至49,574.63点。11个板块全涨，通信与能源领涨；当周标普涨3.33%、纳指涨5.51%。标普仍较10月6日纪录低6.62%。分析认为，反弹兼具超跌修复与年末调仓色彩，AI情绪仍是关键变量。
+        <span class="src">来源：<a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-18" target="_blank" rel="noopener">CEO Economy</a>；<a href="https://www.reuters.com/business/us-stock-futures-dip-chip-rally-pauses-micron-nike-slide-after-results-2026-12-18/" target="_blank" rel="noopener">Reuters</a>；<a href="https://portfolio-terminal.com/markets/stock-market-close/december-18-2026" target="_blank" rel="noopener">Portfolio Terminal</a></span>
+      </li>
+      <li>
+        <span class="lead">美光重挫6.22%，芯片股承压Anthropic大涨。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，美光虽公布创纪录季绩，但受出口管制与中国需求担忧影响，股价跌6.22%至806.37美元，拖累费城半导体指数仅涨0.14%。耐克因季度营收下滑11%重挫6.65%。大型股中Anthropic涨12.78%领涨，特斯拉涨4.60%、微软涨2.95%、苹果涨2.75%、英伟达涨2.50%。分析认为，AI交易正从算力普涨转向业绩与政策敏感度分化。
+        <span class="src">来源：<a href="https://marketsondeck.net/market-tape/2026-12-18/" target="_blank" rel="noopener">MarketsOnDeck</a>；<a href="https://ceoeconomy.com/article/nyse-market-close-2026-12-18" target="_blank" rel="noopener">CEO Economy</a>；<a href="https://wiseview.ai/news/stock-market-close-2026-12-18" target="_blank" rel="noopener">WiseView</a></span>
+      </li>
+      <li>
+        <span class="lead">ASX 200反弹0.73%，银行止跌但周线仍跌0.97%。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，标普/澳证200指数涨0.73%至8,788.30点，普通股指数涨0.78%。四大银行结束七连跌；信息技术板块全周涨7.95%。但Woolworths再跌0.20%至35.69澳元，全周跌8.88%。澳元报64.69美分。ASX 200全周跌0.97%，年内仍涨0.85%。分析认为，银行与科技反弹暂稳指数，网攻冲击仍压制零售股。
+        <span class="src">来源：<a href="https://www.morningstar.com.au/market/asx-market-report" target="_blank" rel="noopener">Morningstar／AAP</a>；<a href="https://7fx.net/news/asx-200-banks-woolworths-december-18-2026/" target="_blank" rel="noopener">7FX</a>；<a href="https://sharetrader.com.au/news/2026-12-18-tech-rally-lifts-asx-200-on-friday-trimming-weekly-loss-to-1-per-cent" target="_blank" rel="noopener">ShareTrader</a></span>
+      </li>
+      <li>
+        <span class="lead">油价周线涨逾5%，黄金期货周五回落1.63%。</span>
+        <span class="tag ok">已确认</span>
+        12月18日，1月WTI期货结算价跌0.32%至81.25美元，布伦特原油涨0.4%至90.02美元；受伊朗袭击至少八艘油轮推动，两油全周均涨逾5%。COMEX黄金期货跌1.63%至3,673.60美元，美元指数涨0.38%。10年美债收益率降至4.98%。分析认为，地缘风险溢价支撑原油周线表现，但供应尚未中断；美元走强压制金价。
+        <span class="src">来源：<a href="https://english.news.cn/20261219/552e7278e5794c49ba62642b1d37e553/c.html" target="_blank" rel="noopener">Xinhua</a>；<a href="https://www.channelnewsasia.com/business/oil-heads-5-weekly-gain-middle-east-tanker-attacks-reboot-risk-premium-6724551" target="_blank" rel="noopener">Reuters／CNA</a>；<a href="https://ceoeconomy.com/article/markets-wrap-2026-12-18" target="_blank" rel="noopener">CEO Economy</a></span>
+      </li>
+    </ul>
+  </section>
+
+  <div class="watch">
+    <h2>今日关注</h2>
+    <ul>
+      <li><b>12月20日至21日</b>：中国—中亚外长第七次会晤在福建泉州举行，六国外长将讨论落实峰会成果及筹备第三届中国—中亚峰会。</li>
+      <li><b>12月21日</b>：联合国安理会开会，试图就代理秘书长人选达成共识；古特雷斯的任期将于12月31日结束。</li>
+      <li><b>12月21日</b>：维州Cleanaway垃圾清运工人罢工，27个地方政府辖区的垃圾、回收与厨余收运或延误。</li>
+      <li><b>12月22日</b>：墨尔本预报最高40℃，维州Mallee与Wimmera或达极端火险；周三凌晨料有雷暴冷锋带来降温与破坏性阵风。</li>
+    </ul>
+  </div>
+
+  <footer>
+    <p>每天 07:30（澳大利亚墨尔本时间）自动生成，内容基于公开报道整理，链接指向原始来源。</p>
+    <p>标注「待确认」的信息尚未获官方确认。仅供信息参考，不构成投资建议。 · <a href="https://github.com/RuntaoZhuge/daily-news">源文件与构建脚本</a></p>
+  </footer>
+</div>
+</body>
+</html>
